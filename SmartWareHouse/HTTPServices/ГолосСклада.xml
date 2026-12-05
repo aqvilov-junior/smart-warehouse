@@ -73,20 +73,78 @@
 					</Method>
 				</ChildObjects>
 			</URLTemplate>
-			<URLTemplate uuid="375f066b-459d-4fb4-82bb-7727119c70c8">
+			<URLTemplate uuid="d91dbc0b-42e5-4658-b7db-c4055b03a79f">
 				<Properties>
-					<Name>Запрос</Name>
+					<Name>Задания</Name>
 					<Synonym>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Голосовой запрос</v8:content>
+							<v8:content>Задания</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
-					<Template>/query</Template>
+					<Template>/tasks</Template>
 				</Properties>
 				<ChildObjects>
-					<Method uuid="bd8c5f0b-8514-4fb8-948d-612fbf55cc9d">
+					<Method uuid="7dcd517d-4f65-4c15-92d8-7edd76981311">
+						<Properties>
+							<Name>Получить</Name>
+							<Synonym>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Получить</v8:content>
+								</v8:item>
+							</Synonym>
+							<Comment/>
+							<HTTPMethod>GET</HTTPMethod>
+							<Handler>ПолучитьЗадания</Handler>
+						</Properties>
+					</Method>
+				</ChildObjects>
+			</URLTemplate>
+			<URLTemplate uuid="146c15f0-27f6-4f40-88f9-4dedb185906d">
+				<Properties>
+					<Name>Сканирование</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сканирование</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment/>
+					<Template>/tasks/{id}/scan</Template>
+				</Properties>
+				<ChildObjects>
+					<Method uuid="1a2116a6-2e3c-4d1c-bef6-22417a7132c5">
+						<Properties>
+							<Name>Проверить</Name>
+							<Synonym>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Проверить</v8:content>
+								</v8:item>
+							</Synonym>
+							<Comment/>
+							<HTTPMethod>POST</HTTPMethod>
+							<Handler>СверитьШтрихкод</Handler>
+						</Properties>
+					</Method>
+				</ChildObjects>
+			</URLTemplate>
+			<URLTemplate uuid="d494f871-514e-4732-b3f1-1c0b101ff9de">
+				<Properties>
+					<Name>Подтверждение</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Подтверждение</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment/>
+					<Template>/tasks/{id}/confirm</Template>
+				</Properties>
+				<ChildObjects>
+					<Method uuid="895a5a95-5730-4a08-93ec-1e3e22136979">
 						<Properties>
 							<Name>Выполнить</Name>
 							<Synonym>
@@ -97,7 +155,7 @@
 							</Synonym>
 							<Comment/>
 							<HTTPMethod>POST</HTTPMethod>
-							<Handler>ВыполнитьГолосовойЗапрос</Handler>
+							<Handler>ПодтвердитьЗадание</Handler>
 						</Properties>
 					</Method>
 				</ChildObjects>

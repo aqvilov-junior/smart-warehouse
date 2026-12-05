@@ -4,6 +4,13 @@
 	<setForAttributesByDefault>true</setForAttributesByDefault>
 	<independentRightsOfChildObjects>false</independentRightsOfChildObjects>
 	<object>
+		<name>HTTPService.ГолосСклада.URLTemplate.Сканирование.Method.Проверить</name>
+		<right>
+			<name>Use</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>Catalog.Товары</name>
 		<right>
 			<name>Read</name>
@@ -34,6 +41,13 @@
 		</right>
 	</object>
 	<object>
+		<name>HTTPService.ГолосСклада.URLTemplate.Задания.Method.Получить</name>
+		<right>
+			<name>Use</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>HTTPService.ГолосСклада.URLTemplate.Остатки.Method.Получить</name>
 		<right>
 			<name>Use</name>
@@ -41,7 +55,7 @@
 		</right>
 	</object>
 	<object>
-		<name>HTTPService.ГолосСклада.URLTemplate.Запрос.Method.Выполнить</name>
+		<name>HTTPService.ГолосСклада.URLTemplate.Подтверждение.Method.Выполнить</name>
 		<right>
 			<name>Use</name>
 			<value>true</value>
