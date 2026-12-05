@@ -74,6 +74,12 @@
 			<Metadata name="HTTPService.ГолосСклада.URLTemplate.Запрос" id="375f066b-459d-4fb4-82bb-7727119c70c8"/>
 			<Metadata name="HTTPService.ГолосСклада.URLTemplate.Запрос.Method.Выполнить" id="bd8c5f0b-8514-4fb8-948d-612fbf55cc9d"/>
 			<Metadata name="HTTPService.ГолосСклада.URLTemplate.Экран.Method.Открыть" id="fd534258-4fe2-4a3f-b1dd-08b925cbddae"/>
+			<Metadata name="HTTPService.ГолосСклада.URLTemplate.Задания" id="d91dbc0b-42e5-4658-b7db-c4055b03a79f"/>
+			<Metadata name="HTTPService.ГолосСклада.URLTemplate.Задания.Method.Получить" id="7dcd517d-4f65-4c15-92d8-7edd76981311"/>
+			<Metadata name="HTTPService.ГолосСклада.URLTemplate.Сканирование" id="146c15f0-27f6-4f40-88f9-4dedb185906d"/>
+			<Metadata name="HTTPService.ГолосСклада.URLTemplate.Сканирование.Method.Проверить" id="1a2116a6-2e3c-4d1c-bef6-22417a7132c5"/>
+			<Metadata name="HTTPService.ГолосСклада.URLTemplate.Подтверждение" id="d494f871-514e-4732-b3f1-1c0b101ff9de"/>
+			<Metadata name="HTTPService.ГолосСклада.URLTemplate.Подтверждение.Method.Выполнить" id="895a5a95-5730-4a08-93ec-1e3e22136979"/>
 		</Metadata>
 		<Metadata name="HTTPService.ГолосСклада.Module" id="d3e1bd3d-4cac-4aa1-881b-bc6b9309ea15.0" configVersion="5ccb572749980e43b282edd34921339c00000000"/>
 		<Metadata name="InformationRegister.ЖурналОпераций" id="524e30a6-7fdd-44ce-b2ef-096eb37de994" configVersion="02ec493889c420439a792938a672706c00000000">

@@ -4,9 +4,21 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const html = fs.readFileSync(path.join(__dirname,
-    '../../SmartWareHouse/CommonTemplates/ЭкранГолосовогоЗапроса/Ext/Template.txt'), 'utf8');
+const source = path.join(__dirname, '../../SmartWareHouse');
+const html = fs.readFileSync(path.join(source,
+    'CommonTemplates/ЭкранГолосовогоЗапроса/Ext/Template.txt'), 'utf8');
 const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+
+test('1C publishes the stock query and grants the clerk access', () => {
+    const service = fs.readFileSync(path.join(source, 'HTTPServices/ГолосСклада.xml'), 'utf8');
+    const query = service.match(/<URLTemplate\b[^>]*>[\s\S]*?<\/URLTemplate>/g)
+        .find(template => template.includes('<Template>/query</Template>'));
+    assert.ok(query, 'The HTTP service must declare /query');
+    assert.match(query, /<HTTPMethod>POST<\/HTTPMethod>\s*<Handler>ВыполнитьГолосовойЗапрос<\/Handler>/);
+
+    const rights = fs.readFileSync(path.join(source, 'Roles/Кладовщик/Ext/Rights.xml'), 'utf8');
+    assert.match(rights, /<name>HTTPService\.ГолосСклада\.URLTemplate\.Запрос\.Method\.Выполнить<\/name>\s*<right>\s*<name>Use<\/name>\s*<value>true<\/value>/);
+});
 
 function openVoicePage(stockForRequest, { hasMicrophone = true } = {}) {
     const elements = new Map();
