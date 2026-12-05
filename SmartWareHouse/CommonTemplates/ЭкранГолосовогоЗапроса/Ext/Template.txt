@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Голосовой запрос остатков</title>
+  <title>Рабочее место кладовщика</title>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; color: #172d27; background: #f0f3ef; font: 1rem/1.5 system-ui, sans-serif; }
@@ -25,13 +25,48 @@
     #items { list-style: none; margin: 0 0 1rem; padding: 0; }
     #items li { display: flex; gap: .75rem; justify-content: space-between; padding: .55rem 0; border-top: 1px solid #dfe6de; }
     #items strong { white-space: nowrap; }
+    #task-list, #positions { list-style: none; padding: 0; margin: .75rem 0; }
+    #task-list li, #positions li { padding: .5rem 0; border-top: 1px solid #dfe6de; }
+    #task-list button { width: 100%; text-align: left; }
+    #positions li { display: flex; gap: .55rem; }
+    #task-detail, #task-index { margin: 1rem 0 1.5rem; }
+    #task-title, #voice-title { margin-top: 1rem; }
+    #barcode-video { width: 100%; max-height: 16rem; background: #172d27; }
+    #barcode-files { width: 100%; margin-bottom: .65rem; }
+    #scan-error, #scan-status { color: #803628; }
+    #scan-choice button { display: block; margin: .35rem 0; }
+    #confirm-task { margin-top: .5rem; }
   </style>
 </head>
 <body>
   <main>
-    <a id="tasks" href="../../">К заданиям</a>
-    <h1>Голосовой запрос остатков</h1>
-    <p>Скажите «Остатки в ячейке А-1-1».</p>
+    <h1>Рабочее место кладовщика</h1>
+    <section id="task-index" aria-labelledby="task-list-title">
+      <h2 id="task-list-title">Задания</h2>
+      <button id="refresh-tasks" type="button">Обновить список</button>
+      <p id="task-notice" role="status"></p>
+      <ul id="task-list"></ul>
+    </section>
+    <section id="task-detail" aria-labelledby="task-title" hidden>
+      <button id="back-to-tasks" type="button">К заданиям</button>
+      <h2 id="task-title" tabindex="-1"></h2>
+      <ul id="positions"></ul>
+      <p id="task-progress" role="status"></p>
+      <button id="next-position" type="button" hidden>Озвучить следующую позицию</button>
+      <div id="scan-choice"></div>
+      <video id="barcode-video" autoplay muted playsinline hidden></video>
+      <p id="scan-error" role="alert"></p>
+      <p id="scan-status" role="status"></p>
+      <label for="barcode-files">Изображение этикетки</label>
+      <input id="barcode-files" type="file" accept="image/*">
+      <div class="entry">
+        <button id="start-camera" type="button">Включить камеру</button>
+        <button id="stop-camera" type="button" hidden>Остановить камеру</button>
+        <button id="confirm-task" type="button" disabled>Подтвердить задание</button>
+      </div>
+    </section>
+    <h2 id="voice-title">Голосовой помощник</h2>
+    <p>Скажите «Остатки в ячейке А-1-1» или «Следующая позиция».</p>
     <button id="voice" type="button">Спросить голосом</button>
     <form id="lookup">
       <label for="address">Или введите адрес ячейки</label>
@@ -67,8 +102,7 @@
       три: "3", четыре: "4", пять: "5", шесть: "6", семь: "7", восемь: "8", девять: "9" };
     let request;
     let spokenAnswer = "";
-
-    document.getElementById("tasks").href = new URL("../../", serviceRoot).href;
+    let speakTaskPosition;
 
     function parseAddress(text, spoken = false) {
       let normalized = text.toLowerCase().trim().replace(/[.?!,]+$/, "");
@@ -93,12 +127,16 @@
       return [zones[parts[1]], ...positions.map(Number)].join("-");
     }
 
-    function speakAnswer() {
-      if (!canSpeak || !spokenAnswer) return;
-      const utterance = new SpeechSynthesisUtterance(spokenAnswer);
+    function speakText(text) {
+      if (!canSpeak || !text) return;
+      const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = "ru-RU";
       window.speechSynthesis.cancel();
       window.speechSynthesis.speak(utterance);
+    }
+
+    function speakAnswer() {
+      speakText(spokenAnswer);
     }
 
     function resetResult(message) {
@@ -185,6 +223,12 @@
       recognition.maxAlternatives = 3;
       recognition.onresult = event => {
         const alternatives = Array.from(event.results[event.resultIndex]);
+        if (speakTaskPosition && alternatives.some(item =>
+          /^следующая позиция[.!?]?$/i.test(item.transcript.trim()))) {
+          resetResult("");
+          speakTaskPosition();
+          return;
+        }
         const address = alternatives.map(item => parseAddress(item.transcript, true)).find(Boolean);
         if (!address) {
           resetResult("Команда не распознана. Скажите «Остатки в ячейке А-1-1».");
@@ -219,6 +263,260 @@
         }
       });
     }
+  </script>
+  <script>
+    // ZXing also runs in 1C HTML engines without a globalThis binding.
+    (function (globalThis) {
+      /* WMS_ZXING */
+    }).call(window, window);
+  </script>
+  <script>
+    /* WMS_SCANNER */
+
+    function setupTaskBoard(document, window, serviceRoot) {
+      const byId = id => document.getElementById(id);
+      const taskIndex = byId("task-index");
+      const list = byId("task-list");
+      const listNotice = byId("task-notice");
+      const refresh = byId("refresh-tasks");
+      const detail = byId("task-detail");
+      const heading = byId("task-title");
+      const positions = byId("positions");
+      const progress = byId("task-progress");
+      const error = byId("scan-error");
+      const choices = byId("scan-choice");
+      const back = byId("back-to-tasks");
+      const confirm = byId("confirm-task");
+      const next = byId("next-position");
+      const files = byId("barcode-files");
+      const scansByTask = new Map();
+      let active;
+      const scanner = setupBarcodeScanner(document, window, {
+        video: byId("barcode-video"),
+        status: byId("scan-status"),
+        start: byId("start-camera"),
+        stopButton: byId("stop-camera"),
+        files,
+        onCodes: acceptCodes,
+      });
+
+      async function requestTasks(path, data) {
+        const options = { cache: "no-store" };
+        if (data) {
+          options.method = "POST";
+          options.headers = { "Content-Type": "application/json", "X-WMS-Request": "1" };
+          options.body = JSON.stringify(data);
+        }
+        const response = await fetch(new URL(path, serviceRoot), options);
+        const payload = await response.json().catch(() => undefined);
+        if (response.status === 401 || response.status === 403) {
+          throw new Error("Войдите в 1С с ролью Кладовщик.");
+        }
+        if (!response.ok || !payload) {
+          throw new Error(payload?.error || "Не удалось получить ответ от 1С. Повторите попытку.");
+        }
+        return payload;
+      }
+
+      function route(position) {
+        return [position.source, position.destination].filter(Boolean).join(" → ");
+      }
+
+      function count(position) {
+        return numberFormat.format(position.quantity);
+      }
+
+      function rowTitle(position) {
+        return [position.sku, position.name, route(position), count(position) + " ед."].filter(Boolean).join(" · ");
+      }
+
+      function scansFor(state, position) {
+        return state.scans.get(position.id)?.count ?? 0;
+      }
+
+      function recordScan(state, position, barcode) {
+        const scanned = scansFor(state, position);
+        if (scanned < position.requiredScans) {
+          state.scans.set(position.id, { count: scanned + 1, barcode });
+          updatePositions(state);
+        }
+      }
+
+      function updatePositions(state) {
+        positions.replaceChildren();
+        let checked = 0;
+        for (const position of state.task.positions) {
+          const item = document.createElement("li");
+          const mark = document.createElement("span");
+          const label = document.createElement("span");
+          const scanned = scansFor(state, position);
+          const verified = scanned === position.requiredScans;
+          mark.textContent = verified ? "✓" : "○";
+          mark.setAttribute("aria-label", verified ? "Сверено" : "Ожидает сканирования");
+          label.textContent = rowTitle(position) + " · Фактически отсканировано " + scanned + "/" + position.requiredScans;
+          item.append(mark, label);
+          positions.append(item);
+          if (verified) checked += 1;
+        }
+        progress.textContent = "Сверено " + checked + " из " + state.task.positions.length;
+        confirm.disabled = state.confirming || checked === 0 || checked !== state.task.positions.length;
+      }
+
+      function updateChoices(state) {
+        choices.replaceChildren();
+        for (const [code, pending] of state.pending) {
+          const available = pending.candidates.filter(position => scansFor(state, position) < position.requiredScans);
+          if (!available.length) {
+            state.pending.delete(code);
+            continue;
+          }
+          const label = document.createElement("p");
+          label.textContent = "Укажите адрес позиции для штрихкода " + code + ".";
+          choices.append(label);
+          for (const position of available) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = rowTitle(position) + " · " + scansFor(state, position) + "/" + position.requiredScans;
+            button.addEventListener("click", () => {
+              if (active !== state || state.confirming || state.pending.get(code) !== pending) return;
+              recordScan(state, position, code);
+              pending.count -= 1;
+              if (pending.count === 0) state.pending.delete(code);
+              updateChoices(state);
+            });
+            choices.append(button);
+          }
+        }
+      }
+
+      async function acceptCodes(codes) {
+        const state = active;
+        if (!state || state.confirming) return;
+        const failures = new Set();
+        error.textContent = "";
+        for (const code of codes) {
+          try {
+            const reply = await requestTasks("tasks/" + encodeURIComponent(state.task.id) + "/scan", { barcode: code });
+            if (active !== state || state.confirming) return;
+            const candidates = state.task.positions.filter(position => reply.positions.includes(position.id));
+            if (candidates.length === 1) {
+              recordScan(state, candidates[0], code);
+            } else if (candidates.length > 1) {
+              const pending = state.pending.get(code);
+              state.pending.set(code, { candidates, count: (pending?.count ?? 0) + 1 });
+            } else {
+              failures.add("Состав изменился. Вернитесь к списку и обновите задания.");
+            }
+            updateChoices(state);
+          } catch (failure) {
+            if (active !== state || state.confirming) return;
+            failures.add(failure instanceof TypeError ? "Связь с 1С прервалась. Считайте этикетку повторно." : failure.message);
+          }
+          error.textContent = Array.from(failures).join(" ");
+        }
+      }
+
+      function openTask(task) {
+        scanner.stop();
+        files.value = "";
+        if (!scansByTask.has(task.id)) scansByTask.set(task.id, new Map());
+        active = { task, scans: scansByTask.get(task.id), pending: new Map(), confirming: false };
+        error.textContent = "";
+        heading.textContent = task.operation + " № " + task.number;
+        taskIndex.hidden = true;
+        detail.hidden = false;
+        updatePositions(active);
+        updateChoices(active);
+        heading.focus();
+      }
+
+      function showList() {
+        scanner.stop();
+        files.value = "";
+        active = undefined;
+        detail.hidden = true;
+        taskIndex.hidden = false;
+        refresh.focus();
+      }
+
+      async function loadTasks(message = "") {
+        refresh.disabled = true;
+        listNotice.textContent = "Загружаю задания…";
+        list.replaceChildren();
+        try {
+          const { tasks } = await requestTasks("tasks");
+          for (const task of tasks) {
+            const item = document.createElement("li");
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = task.operation + " № " + task.number + " · позиций " + task.positions.length;
+            button.addEventListener("click", () => openTask(task));
+            item.append(button);
+            list.append(item);
+          }
+          listNotice.textContent = message || (tasks.length ? "" : "Открытых заданий нет.");
+        } catch (failure) {
+          listNotice.textContent = [message, failure.message].filter(Boolean).join(" ");
+        } finally {
+          refresh.disabled = false;
+        }
+      }
+
+      async function confirmTask() {
+        const state = active;
+        if (!state || confirm.disabled) return;
+        state.confirming = true;
+        back.disabled = true;
+        updatePositions(state);
+        scanner.stop();
+        files.disabled = true;
+        byId("start-camera").disabled = true;
+        error.textContent = "";
+        try {
+          await requestTasks("tasks/" + encodeURIComponent(state.task.id) + "/confirm", {
+            positions: state.task.positions.map(({ id }) => {
+              const scanned = state.scans.get(id);
+              return { id, barcode: scanned.barcode, scans: scanned.count };
+            }),
+          });
+          scansByTask.delete(state.task.id);
+          showList();
+          await loadTasks("Задание № " + state.task.number + " выполнено.");
+        } catch (failure) {
+          error.textContent = failure.message;
+        } finally {
+          state.confirming = false;
+          back.disabled = false;
+          files.disabled = false;
+          byId("start-camera").disabled = false;
+          if (active === state) updatePositions(state);
+        }
+      }
+
+      function speakNextPosition() {
+        const position = active?.task.positions.find(item => scansFor(active, item) < item.requiredScans);
+        if (!position) {
+          speakText(active ? "Все позиции сверены. Подтвердите задание." : "Сначала откройте задание.");
+          return;
+        }
+        const addresses = [];
+        if (position.source) addresses.push("Из ячейки " + position.source + ".");
+        if (position.destination) addresses.push("В ячейку " + position.destination + ".");
+        const remaining = position.quantity - scansFor(active, position);
+        speakText([position.name + ", " + numberFormat.format(remaining) + " " + unitForms[pluralRules.select(remaining)] + ".",
+          ...addresses].join(" "));
+      }
+
+      refresh.addEventListener("click", () => loadTasks());
+      next.hidden = !canSpeak;
+      next.addEventListener("click", speakNextPosition);
+      back.addEventListener("click", showList);
+      confirm.addEventListener("click", confirmTask);
+      loadTasks();
+      return speakNextPosition;
+    }
+
+    speakTaskPosition = setupTaskBoard(document, window, serviceRoot);
   </script>
 </body>
 </html>
