@@ -224,6 +224,33 @@
 						<Event name="OnChange">КарточкаШтрихкодПриИзменении</Event>
 					</Events>
 				</InputField>
+				<UsualGroup name="ГруппаСканирования" id="75">
+					<Group>Horizontal</Group>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаСканированияРасширеннаяПодсказка" id="76"/>
+					<ChildItems>
+						<Button name="СканироватьТоварКнопка" id="77">
+							<CommandName>Form.Command.СканироватьТовар</CommandName>
+							<ExtendedTooltip name="СканироватьТоварКнопкаРасширеннаяПодсказка" id="78"/>
+						</Button>
+						<Button name="СканироватьНесколькоКнопка" id="79">
+							<CommandName>Form.Command.СканироватьНесколько</CommandName>
+							<ExtendedTooltip name="СканироватьНесколькоКнопкаРасширеннаяПодсказка" id="80"/>
+						</Button>
+					</ChildItems>
+				</UsualGroup>
+				<HTMLDocumentField name="ОкноСканера" id="81">
+					<DataPath>HTMLСканера</DataPath>
+					<TitleLocation>None</TitleLocation>
+					<Visible>false</Visible>
+					<Height>16</Height>
+					<HorizontalStretch>true</HorizontalStretch>
+					<ContextMenu name="ОкноСканераКонтекстноеМеню" id="82"/>
+					<ExtendedTooltip name="ОкноСканераРасширеннаяПодсказка" id="83"/>
+					<Events>
+						<Event name="OnClick">ОкноСканераПриНажатии</Event>
+					</Events>
+				</HTMLDocumentField>
 				<InputField name="КарточкаФакт" id="47">
 					<DataPath>Задания.КоличествоФакт</DataPath>
 					<Title>
@@ -379,6 +406,47 @@
 				</v8:StringQualifiers>
 			</Type>
 		</Attribute>
+		<Attribute name="HTMLСканера" id="63">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>HTML сканера</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СеансСканера" id="64">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сеанс сканера</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>36</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ЗаданиеСканера" id="65">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Задание сканера</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DocumentRef.ЗаданиеНаОперацию</v8:Type>
+			</Type>
+		</Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="ОбновитьЗадания" id="63">
@@ -398,6 +466,24 @@
 				</v8:item>
 			</Title>
 			<Action>ПодтвердитьЗадание</Action>
+		</Command>
+		<Command name="СканироватьТовар" id="65">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сканировать товар</v8:content>
+				</v8:item>
+			</Title>
+			<Action>СканироватьТовар</Action>
+		</Command>
+		<Command name="СканироватьНесколько" id="66">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сканировать несколько</v8:content>
+				</v8:item>
+			</Title>
+			<Action>СканироватьНесколько</Action>
 		</Command>
 	</Commands>
 </Form>

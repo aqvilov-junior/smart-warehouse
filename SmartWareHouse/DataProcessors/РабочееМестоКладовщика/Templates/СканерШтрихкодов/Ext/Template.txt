@@ -1,0 +1,207 @@
+﻿
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { margin: 0; padding: 8px; color: #242424; background: #fff; font: 16px system-ui, sans-serif; }
+        video { width: 100%; max-height: 200px; object-fit: contain; background: #242424; }
+        p { min-height: 1.4em; margin: 8px 0; }
+        .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+        button, a { padding: 8px 12px; color: inherit; border: 1px solid #888; border-radius: 4px; background: #f5f5f5; font: inherit; text-decoration: none; }
+        a:not([aria-disabled="true"]) { cursor: pointer; }
+        button:disabled, a[aria-disabled="true"] { color: #606060; }
+    </style>
+</head>
+<body data-session="{{WMS_SESSION}}" data-limit="{{WMS_LIMIT}}">
+    <video id="preview" autoplay muted playsinline hidden></video>
+    <p id="status" role="status">Включите камеру для считывания EAN-13.</p>
+    <div class="controls">
+        <button id="start" type="button">Включить камеру</button>
+        <a id="done" href="#wms-scan={{WMS_SESSION}}:" aria-disabled="true">Готово</a>
+        <a id="cancel" href="#wms-scan={{WMS_SESSION}}:">Отмена</a>
+    </div>
+    <script>/* WMS_ZXING */</script>
+    <script>
+function createScanBuffer(limit) {
+    const codes = new Set();
+    return {
+        add(code) {
+            if (codes.size < limit && typeof code === 'string' && /^[0-9]{13}$/.test(code)) {
+                codes.add(code);
+            }
+        },
+        values() {
+            return Array.from(codes);
+        }
+    };
+}
+
+function decodeEAN13(zxing, pixels, width, height) {
+    const luminance = new zxing.RGBLuminanceSource(pixels, width, height);
+    const bitmap = new zxing.BinaryBitmap(new zxing.HybridBinarizer(luminance));
+    try {
+        return new zxing.EAN13Reader().decode(bitmap).getText();
+    } catch (error) {
+        if (!(error instanceof zxing.NotFoundException)
+            && !(error instanceof zxing.ChecksumException)
+            && !(error instanceof zxing.FormatException)) {
+            throw error;
+        }
+        return undefined;
+    }
+}
+
+async function nativeEAN13Detector(window) {
+    const Detector = window.BarcodeDetector;
+    if (typeof Detector !== 'function' || typeof Detector.getSupportedFormats !== 'function') {
+        return undefined;
+    }
+    try {
+        if ((await Detector.getSupportedFormats()).includes('ean_13')) {
+            return new Detector({ formats: ['ean_13'] });
+        }
+    } catch {
+        // ZXing also works on devices without the native detector.
+    }
+    return undefined;
+}
+
+function setupScanner(document, window) {
+    const video = document.getElementById('preview');
+    const status = document.getElementById('status');
+    const start = document.getElementById('start');
+    const done = document.getElementById('done');
+    const cancel = document.getElementById('cancel');
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    const limit = Number(document.body.dataset.limit);
+    const scans = createScanBuffer(limit);
+    const resultPrefix = '#wms-scan=' + document.body.dataset.session + ':';
+    let activeRun = 0;
+    let timer;
+
+    function stop() {
+        activeRun += 1;
+        window.clearTimeout(timer);
+        if (video.srcObject) {
+            video.srcObject.getTracks().forEach(track => track.stop());
+            video.srcObject = null;
+        }
+        video.hidden = true;
+        start.disabled = scans.values().length >= limit;
+    }
+
+    function decodeVideoFrame() {
+        const width = Math.min(video.videoWidth, 960);
+        const height = Math.round(video.videoHeight * width / video.videoWidth);
+        canvas.width = width;
+        canvas.height = height;
+        context.drawImage(video, 0, 0, width, height);
+        const rgba = context.getImageData(0, 0, width, height).data;
+        const luminance = new Uint8ClampedArray(width * height);
+        for (let pixel = 0, offset = 0; pixel < luminance.length; pixel += 1, offset += 4) {
+            luminance[pixel] = (77 * rgba[offset] + 150 * rgba[offset + 1] + 29 * rgba[offset + 2]) >> 8;
+        }
+        return decodeEAN13(window.ZXing, luminance, width, height);
+    }
+
+    async function startCamera() {
+        if (window.isSecureContext === false) {
+            status.textContent = 'Для камеры откройте базу по HTTPS.';
+            return;
+        }
+        if (!window.navigator.mediaDevices || !window.navigator.mediaDevices.getUserMedia) {
+            status.textContent = 'Камера недоступна. Введите штрихкод в карточке задания.';
+            return;
+        }
+
+        const run = ++activeRun;
+        start.disabled = true;
+        status.textContent = 'Ожидание доступа к камере…';
+        try {
+            let detector = await nativeEAN13Detector(window);
+            if (run !== activeRun) return;
+            if (!detector && (!window.ZXing || !context)) {
+                throw new Error('EAN-13 decoder unavailable');
+            }
+            const stream = await window.navigator.mediaDevices.getUserMedia({
+                video: { facingMode: { ideal: 'environment' } },
+                audio: false
+            });
+            if (run !== activeRun) {
+                stream.getTracks().forEach(track => track.stop());
+                return;
+            }
+            video.srcObject = stream;
+            video.hidden = false;
+            await video.play();
+            if (run !== activeRun) return;
+            status.textContent = 'Наведите камеру на товарную этикетку.';
+
+            async function scanFrame() {
+                if (run !== activeRun) return;
+                try {
+                    if (video.videoWidth > 0) {
+                        if (detector) {
+                            try {
+                                const results = await detector.detect(video);
+                                if (run !== activeRun) return;
+                                results.filter(result => result.format === 'ean_13')
+                                    .forEach(result => scans.add(result.rawValue));
+                            } catch (error) {
+                                if (run !== activeRun) return;
+                                if (!window.ZXing || !context) throw error;
+                                detector = undefined;
+                            }
+                        }
+                        if (!detector && run === activeRun) {
+                            scans.add(decodeVideoFrame());
+                        }
+                        const codes = scans.values();
+                        if (codes.length > 0) {
+                            done.href = resultPrefix + codes.join(',');
+                            done.setAttribute('aria-disabled', 'false');
+                            status.textContent = 'Считано: ' + codes.length + '. Последний код: ' + codes.at(-1);
+                        }
+                        if (codes.length >= limit) {
+                            stop();
+                            return;
+                        }
+                    }
+                    timer = window.setTimeout(scanFrame, 160);
+                } catch {
+                    stop();
+                    status.textContent = 'Считывание прервалось. Включите камеру снова или введите код в карточке.';
+                }
+            }
+            await scanFrame();
+        } catch (error) {
+            if (run !== activeRun) return;
+            stop();
+            status.textContent = error.name === 'NotAllowedError'
+                ? 'Доступ к камере закрыт. Разрешите камеру для сайта или введите код в карточке.'
+                : 'Не удалось включить камеру. Введите штрихкод в карточке задания.';
+        }
+    }
+
+    start.addEventListener('click', startCamera);
+    done.addEventListener('click', event => {
+        if (scans.values().length === 0) {
+            event.preventDefault();
+            return;
+        }
+        stop();
+    });
+    cancel.addEventListener('click', stop);
+    window.addEventListener('pagehide', stop);
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stop();
+    });
+}
+
+if (typeof document !== 'undefined') setupScanner(document, window);
+    </script>
+</body>
+</html>
