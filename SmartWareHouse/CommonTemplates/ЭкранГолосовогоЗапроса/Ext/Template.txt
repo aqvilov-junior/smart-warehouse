@@ -330,6 +330,18 @@
         return [position.sku, position.name, route(position), count(position) + " ед."].filter(Boolean).join(" · ");
       }
 
+      function scansFor(state, position) {
+        return state.scans.get(position.id)?.count ?? 0;
+      }
+
+      function recordScan(state, position, barcode) {
+        const scanned = scansFor(state, position);
+        if (scanned < position.requiredScans) {
+          state.scans.set(position.id, { count: scanned + 1, barcode });
+          updatePositions(state);
+        }
+      }
+
       function updatePositions(state) {
         positions.replaceChildren();
         let checked = 0;
@@ -337,10 +349,11 @@
           const item = document.createElement("li");
           const mark = document.createElement("span");
           const label = document.createElement("span");
-          const verified = state.scans.has(position.id);
+          const scanned = scansFor(state, position);
+          const verified = scanned === position.requiredScans;
           mark.textContent = verified ? "✓" : "○";
           mark.setAttribute("aria-label", verified ? "Сверено" : "Ожидает сканирования");
-          label.textContent = rowTitle(position);
+          label.textContent = rowTitle(position) + " · Фактически отсканировано " + scanned + "/" + position.requiredScans;
           item.append(mark, label);
           positions.append(item);
           if (verified) checked += 1;
@@ -351,8 +364,8 @@
 
       function updateChoices(state) {
         choices.replaceChildren();
-        for (const [code, candidates] of state.pending) {
-          const available = candidates.filter(position => !state.scans.has(position.id));
+        for (const [code, pending] of state.pending) {
+          const available = pending.candidates.filter(position => scansFor(state, position) < position.requiredScans);
           if (!available.length) {
             state.pending.delete(code);
             continue;
@@ -363,12 +376,12 @@
           for (const position of available) {
             const button = document.createElement("button");
             button.type = "button";
-            button.textContent = rowTitle(position);
+            button.textContent = rowTitle(position) + " · " + scansFor(state, position) + "/" + position.requiredScans;
             button.addEventListener("click", () => {
-              if (active !== state || state.confirming) return;
-              state.scans.set(position.id, code);
-              state.pending.delete(code);
-              updatePositions(state);
+              if (active !== state || state.confirming || state.pending.get(code) !== pending) return;
+              recordScan(state, position, code);
+              pending.count -= 1;
+              if (pending.count === 0) state.pending.delete(code);
               updateChoices(state);
             });
             choices.append(button);
@@ -387,10 +400,10 @@
             if (active !== state || state.confirming) return;
             const candidates = state.task.positions.filter(position => reply.positions.includes(position.id));
             if (candidates.length === 1) {
-              state.scans.set(candidates[0].id, code);
-              updatePositions(state);
+              recordScan(state, candidates[0], code);
             } else if (candidates.length > 1) {
-              state.pending.set(code, candidates);
+              const pending = state.pending.get(code);
+              state.pending.set(code, { candidates, count: (pending?.count ?? 0) + 1 });
             } else {
               failures.add("Состав изменился. Вернитесь к списку и обновите задания.");
             }
@@ -461,7 +474,10 @@
         error.textContent = "";
         try {
           await requestTasks("tasks/" + encodeURIComponent(state.task.id) + "/confirm", {
-            positions: state.task.positions.map(({ id }) => ({ id, barcode: state.scans.get(id) })),
+            positions: state.task.positions.map(({ id }) => {
+              const scanned = state.scans.get(id);
+              return { id, barcode: scanned.barcode, scans: scanned.count };
+            }),
           });
           scansByTask.delete(state.task.id);
           showList();
@@ -478,7 +494,7 @@
       }
 
       function speakNextPosition() {
-        const position = active?.task.positions.find(item => !active.scans.has(item.id));
+        const position = active?.task.positions.find(item => scansFor(active, item) < item.requiredScans);
         if (!position) {
           speakText(active ? "Все позиции сверены. Подтвердите задание." : "Сначала откройте задание.");
           return;
@@ -486,7 +502,8 @@
         const addresses = [];
         if (position.source) addresses.push("Из ячейки " + position.source + ".");
         if (position.destination) addresses.push("В ячейку " + position.destination + ".");
-        speakText([position.name + ", " + count(position) + " " + unitForms[pluralRules.select(position.quantity)] + ".",
+        const remaining = position.quantity - scansFor(active, position);
+        speakText([position.name + ", " + numberFormat.format(remaining) + " " + unitForms[pluralRules.select(remaining)] + ".",
           ...addresses].join(" "));
       }
 

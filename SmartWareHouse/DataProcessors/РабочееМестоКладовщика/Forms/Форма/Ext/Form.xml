@@ -227,18 +227,18 @@
 							<ContextMenu name="ПолеКоличествоКонтекстноеМеню" id="70"/>
 							<ExtendedTooltip name="ПолеКоличествоРасширеннаяПодсказка" id="71"/>
 						</InputField>
-						<InputField name="ПолеКоличествоФакт" id="93">
-							<DataPath>Задания.КоличествоФакт</DataPath>
+						<InputField name="ПолеПрогрессСканирования" id="130">
+							<DataPath>Задания.ПрогрессСканирования</DataPath>
+							<ReadOnly>true</ReadOnly>
 							<Title>
 								<v8:item>
 									<v8:lang>ru</v8:lang>
-									<v8:content>Факт</v8:content>
+									<v8:content>Фактически отсканировано</v8:content>
 								</v8:item>
 							</Title>
-							<Width>6</Width>
-							<HorizontalStretch>false</HorizontalStretch>
-							<ContextMenu name="ПолеКоличествоФактКонтекстноеМеню" id="94"/>
-							<ExtendedTooltip name="ПолеКоличествоФактРасширеннаяПодсказка" id="95"/>
+							<Width>24</Width>
+							<ContextMenu name="ПолеПрогрессСканированияКонтекстноеМеню" id="131"/>
+							<ExtendedTooltip name="ПолеПрогрессСканированияРасширеннаяПодсказка" id="132"/>
 						</InputField>
 					</ChildItems>
 				</Table>
@@ -376,13 +376,13 @@
 						</v8:NumberQualifiers>
 					</Type>
 				</Column>
-				<Column name="КоличествоФакт" id="61">
+				<Column name="Сканов" id="61">
 					<Type>
 						<v8:Type>xs:decimal</v8:Type>
 						<v8:NumberQualifiers>
 							<v8:Digits>15</v8:Digits>
-							<v8:FractionDigits>2</v8:FractionDigits>
-							<v8:AllowedSign>Any</v8:AllowedSign>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
 						</v8:NumberQualifiers>
 					</Type>
 				</Column>
@@ -418,9 +418,23 @@
 						<v8:Type>xs:boolean</v8:Type>
 					</Type>
 				</Column>
-				<Column name="ТребуетсяШтрихкод" id="66">
+				<Column name="НужноСканов" id="67">
 					<Type>
-						<v8:Type>xs:boolean</v8:Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ПрогрессСканирования" id="68">
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>32</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
 					</Type>
 				</Column>
 			</Columns>

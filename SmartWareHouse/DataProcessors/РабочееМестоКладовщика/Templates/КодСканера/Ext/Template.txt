@@ -39,7 +39,7 @@ async function nativeEAN13Detector(window) {
 }
 
 function setupBarcodeScanner(document, window, {
-    video, status, start, stopButton, files, onCodes, fileLimit = 20, singleScan = false, watchVisibility = true
+    video, status, start, stopButton, files, onCodes, fileLimit = 20, watchVisibility = true
 }) {
     const canvas = document.createElement('canvas');
     const context = canvas.getContext('2d', { willReadFrequently: true });
@@ -127,13 +127,13 @@ function setupBarcodeScanner(document, window, {
         start.disabled = true;
         files.disabled = true;
         status.textContent = 'Читаю изображение…';
-        const codes = new Set();
+        const codes = [];
         let unreadableFiles = 0;
         for (const file of selected) {
             try {
                 const code = await decodeImageFile(file, run);
                 if (run !== activeRun) return;
-                if (isValidEAN13(code)) codes.add(code);
+                if (isValidEAN13(code)) codes.push(code);
                 else unreadableFiles += 1;
             } catch {
                 if (run !== activeRun) return;
@@ -143,7 +143,7 @@ function setupBarcodeScanner(document, window, {
         files.value = '';
         status.textContent = unreadableFiles ? unreadable : '';
         try {
-            await onCodes(Array.from(codes), unreadableFiles > 0);
+            await onCodes(codes, unreadableFiles > 0);
         } finally {
             if (run === activeRun) {
                 start.disabled = false;
@@ -222,7 +222,6 @@ function setupBarcodeScanner(document, window, {
                         status.textContent = '';
                         if (code !== lastCode || released) {
                             lastCode = code;
-                            if (singleScan) stop();
                             await onCodes([code]);
                         }
                     } else {

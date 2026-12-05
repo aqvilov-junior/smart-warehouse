@@ -49,7 +49,6 @@ function setupScanner(document, window) {
         start: document.getElementById('start'),
         files: document.getElementById('files'),
         fileLimit: limit,
-        singleScan: limit === 1,
         watchVisibility: false,
         onCodes(codes, unreadable) {
             const result = unreadable ? [...codes, 'unreadable'] : codes;

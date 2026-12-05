@@ -24,9 +24,9 @@ class Element {
 }
 
 function openWorkplace() {
-    const water = { id: 'a1', sku: 'SKU-0001', name: 'Вода', source: 'A-1-2', destination: '', quantity: 2 };
-    const rice = { id: 'a2', sku: 'SKU-0002', name: 'Рис', source: 'A-1-3', destination: '', quantity: 3 };
-    const corn = { id: 'b1', sku: 'SKU-0003', name: 'Кукуруза', source: 'A-1-3', destination: 'B-1-3', quantity: 1 };
+    const water = { id: 'a1', sku: 'SKU-0001', name: 'Вода', source: 'A-1-2', destination: '', quantity: 2, requiredScans: 2 };
+    const rice = { id: 'a2', sku: 'SKU-0002', name: 'Рис', source: 'A-1-3', destination: '', quantity: 3, requiredScans: 3 };
+    const corn = { id: 'b1', sku: 'SKU-0003', name: 'Кукуруза', source: 'A-1-3', destination: 'B-1-3', quantity: 1, requiredScans: 1 };
     const tasks = [
         { id: 'a', number: '1', operation: 'Отбор', positions: [water, rice] },
         { id: 'b', number: '2', operation: 'Перемещение', positions: [corn] },
@@ -49,6 +49,7 @@ function openWorkplace() {
     let recognition;
     let deferScan;
     let stopped = 0;
+    let time = 0;
     Object.assign(get('barcode-video'), { videoWidth: 640, play: async () => {} });
     const document = {
         getElementById: get,
@@ -78,6 +79,7 @@ function openWorkplace() {
     };
     const env = vm.createContext({
         document, window, URL, AbortController, SpeechSynthesisUtterance: window.SpeechSynthesisUtterance,
+        Date: { now: () => time },
         location: { pathname: '/wms/hs/voice/app', origin: 'https://warehouse.local' },
         async fetch(url, options) {
             const endpoint = url.pathname.replace('/wms/hs/voice/', '');
@@ -109,6 +111,11 @@ function openWorkplace() {
             frames.delete(frame[0]);
             return frame[1]();
         },
+        async presentAgain(code) {
+            await this.scan(undefined);
+            time += 1300;
+            await this.scan(code);
+        },
         speak(text) {
             recognition.onresult({ resultIndex: 0, results: [[{ transcript: text }]] });
         },
@@ -123,7 +130,9 @@ test('only the selected assignment advances, speaks the next location and posts 
     const page = openWorkplace();
     await page.ready();
     page.get('task-list').children[0].children[0].click();
+    const row = index => page.get('positions').children[index].children;
     assert.equal(page.get('confirm-task').disabled, true);
+    assert.match(row(0)[1].textContent, /0\/2/);
     await page.get('confirm-task').click();
     assert.deepEqual(page.requests.map(item => item.endpoint), ['tasks']);
 
@@ -132,21 +141,33 @@ test('only the selected assignment advances, speaks the next location and posts 
     assert.equal(page.get('task-progress').textContent, 'Сверено 0 из 2');
 
     await page.scan('2000000000015');
-    assert.equal(page.get('positions').children[0].children[0].textContent, '✓');
+    assert.equal(row(0)[0].textContent, '○');
+    assert.match(row(0)[1].textContent, /1\/2/);
+    await page.scan('2000000000015');
+    assert.match(row(0)[1].textContent, /1\/2/, 'a label held in view cannot add a second unit');
+    await page.presentAgain('2000000000015');
+    assert.equal(row(0)[0].textContent, '✓');
+    assert.match(row(0)[1].textContent, /2\/2/);
+    await page.presentAgain('2000000000015');
+    assert.match(row(0)[1].textContent, /2\/2/, 'an extra scan cannot exceed the plan');
     assert.equal(page.get('scan-error').textContent, '');
     assert.equal(page.get('confirm-task').disabled, true);
     page.speak('Следующая позиция.');
     assert.match(page.spoken.at(-1), /Рис.*3 единицы.*A-1-3/);
 
     await page.scan('2000000000022');
+    await page.presentAgain('2000000000022');
+    assert.match(row(1)[1].textContent, /2\/3/);
+    assert.equal(page.get('confirm-task').disabled, true);
+    await page.presentAgain('2000000000022');
     assert.equal(page.get('task-progress').textContent, 'Сверено 2 из 2');
     assert.equal(page.get('confirm-task').disabled, false);
     await page.get('confirm-task').click();
     assert.deepEqual(page.requests.find(item => item.endpoint.endsWith('/confirm')), {
         endpoint: 'tasks/a/confirm',
         body: { positions: [
-            { id: 'a1', barcode: '2000000000015' },
-            { id: 'a2', barcode: '2000000000022' },
+            { id: 'a1', barcode: '2000000000015', scans: 2 },
+            { id: 'a2', barcode: '2000000000022', scans: 3 },
         ] },
     });
     assert.equal(page.stops(), 1);
@@ -175,7 +196,8 @@ test('leaving an assignment cancels its camera and ignores a late scan response'
 test('a shared product code requires a separate scan and address selection for each position', async () => {
     const page = openWorkplace();
     const [first, second] = page.tasks[0].positions;
-    Object.assign(second, { sku: first.sku, name: first.name });
+    Object.assign(first, { quantity: 1, requiredScans: 1 });
+    Object.assign(second, { sku: first.sku, name: first.name, quantity: 1, requiredScans: 1 });
     page.replies.set('a:2000000000015', ['a1', 'a2']);
     await page.ready();
     page.get('task-list').children[0].children[0].click();

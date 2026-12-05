@@ -162,7 +162,7 @@ test('a camera session reports an unreadable label once per interval', async () 
     assert.deepEqual(elements.done.clicks, ['#wms-scan=camera-session:unreadable']);
 });
 
-test('selected label files are decoded and deduplicated without a camera or HTTPS', async () => {
+test('each selected label image counts as a separate read without a camera or HTTPS', async () => {
     const scanner = loadScanner({ legacy: true });
     const { elements, listeners } = createScannerElements();
     const first = makeLabelPixels('11001101001110');
@@ -233,14 +233,14 @@ test('selected label files are decoded and deduplicated without a camera or HTTP
     elements.files.files = [
         Object.assign(first, { name: 'sku-0001.png', type: 'image/png' }),
         Object.assign(second, { name: 'sku-0002.png', type: 'image/png' }),
-        first,
+        { ...first, name: 'another-sku-0001.png' },
         blank
     ];
     elements.files.value = 'sku-0001.png';
     await readFiles();
     assert.deepEqual(elements.done.clicks, [
         '#wms-scan=file-session:unreadable',
-        '#wms-scan=file-session:2000000000015,2000000000022,unreadable',
+        '#wms-scan=file-session:2000000000015,2000000000022,2000000000015,unreadable',
     ]);
     assert.equal(activeUrls.size, 0);
     assert.equal(elements.files.value, '');
