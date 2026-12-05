@@ -6,10 +6,12 @@ const vm = require('node:vm');
 
 const templates = path.join(__dirname, '../../SmartWareHouse/DataProcessors/РабочееМестоКладовщика/Templates');
 const zxingSource = readFileSync(path.join(templates, 'СканерZXing/Ext/Template.txt'), 'utf8');
+const scannerSource = readFileSync(path.join(templates, 'КодСканера/Ext/Template.txt'), 'utf8');
 
 function loadScanner({ legacy = false } = {}) {
     const html = readFileSync(path.join(templates, 'СканерШтрихкодов/Ext/Template.txt'), 'utf8')
-        .replace('/* WMS_ZXING */', () => zxingSource);
+        .replace('/* WMS_ZXING */', () => zxingSource)
+        .replace('/* WMS_SCANNER */', () => scannerSource);
     const context = vm.createContext({});
     vm.runInContext('this.window = this; this.self = this;', context);
     if (legacy) {
@@ -25,7 +27,8 @@ function createScannerElements() {
     const listeners = new Map();
     const elements = Object.fromEntries(['preview', 'status', 'start', 'done', 'cancel', 'files'].map(id => [id, {
         addEventListener(event, handler) { listeners.set(id + ':' + event, handler); },
-        setAttribute(name, value) { this[name] = value; }
+        clicks: [],
+        click() { this.clicks.push(this.href); }
     }]));
     return { elements, listeners };
 }
@@ -48,20 +51,13 @@ function makeLabelPixels(lastDigits) {
     return { pixels, width: row.length, height };
 }
 
-test('one camera session keeps unique EAN-13 strings and limits current-task mode', () => {
+test('EAN-13 validation preserves leading zeros and rejects invalid checksums', () => {
     const scanner = loadScanner();
-    const batch = scanner.createScanBuffer(20);
-    batch.add('2000000000015');
-    batch.add('2000000000015');
-    batch.add('0000000000000');
-    batch.add('2000000000022');
-    batch.add('invalid');
-    assert.deepEqual(Array.from(batch.values()), ['2000000000015', '0000000000000', '2000000000022']);
-
-    const currentTask = scanner.createScanBuffer(1);
-    currentTask.add('2000000000022');
-    currentTask.add('2000000000015');
-    assert.deepEqual(Array.from(currentTask.values()), ['2000000000022']);
+    assert.equal(scanner.isValidEAN13('2000000000404'), true);
+    assert.equal(scanner.isValidEAN13('0000000000000'), true);
+    assert.equal(scanner.isValidEAN13('2000000000402'), false);
+    assert.equal(scanner.isValidEAN13('2000000000404\n'), false);
+    assert.equal(scanner.isValidEAN13('invalid'), false);
 });
 
 test('the bundled ZXing fallback decodes an EAN-13 luminance image', () => {
@@ -71,10 +67,12 @@ test('the bundled ZXing fallback decodes an EAN-13 luminance image', () => {
 
     const { pixels, width, height } = makeLabelPixels('11001101001110');
     assert.equal(scanner.decodeEAN13(scanner.ZXing, pixels, width, height), '2000000000015');
+    const invalid = makeLabelPixels('11001101101100');
+    assert.equal(scanner.decodeEAN13(scanner.ZXing, invalid.pixels, invalid.width, invalid.height), undefined);
     assert.equal(scanner.decodeEAN13(scanner.ZXing, pixels.fill(255), width, height), undefined);
 });
 
-test('a late detector error cannot close a newer camera session', async () => {
+test('a late detector error cannot close a newer camera and unloading leaves the document alone', async () => {
     const scanner = loadScanner();
     const { elements, listeners } = createScannerElements();
     Object.assign(elements.preview, { videoWidth: 640, srcObject: null, play: async () => {} });
@@ -111,7 +109,7 @@ test('a late detector error cannot close a newer camera session', async () => {
         },
         setTimeout() { return 1; },
         clearTimeout() {},
-        addEventListener() {}
+        addEventListener(name, handler) { listeners.set('window:' + name, handler); }
     };
     scanner.setupScanner(doc, win);
     const first = listeners.get('start:click')();
@@ -121,8 +119,11 @@ test('a late detector error cannot close a newer camera session', async () => {
     rejectFirstDetection(new Error('old video source closed'));
     await first;
     assert.deepEqual(stopped, [1, 0]);
-    assert.equal(elements.done.href, '#wms-scan=test-session:2000000000015');
-    listeners.get('done:click')({ preventDefault() { assert.fail('a scanned result should be sent'); } });
+    assert.deepEqual(elements.done.clicks, ['#wms-scan=test-session:2000000000015']);
+    Object.defineProperty(elements.preview, 'hidden', {
+        set() { assert.fail('an unloading document should not be changed'); }
+    });
+    listeners.get('window:pagehide')();
     assert.deepEqual(stopped, [1, 1]);
 });
 
@@ -190,8 +191,8 @@ test('selected label files are decoded and deduplicated without a camera or HTTP
     elements.files.files = [Object.assign(blank, { name: 'blank.png', type: 'image/png' })];
     elements.files.value = 'blank.png';
     await readFiles();
-    assert.match(elements.status.textContent, /не найден/i);
-    assert.equal(elements.done.href, undefined);
+    assert.match(elements.status.textContent, /не удалось прочитать/i);
+    assert.deepEqual(elements.done.clicks, []);
     assert.equal(elements.files.value, '');
 
     elements.files.files = [
@@ -201,7 +202,7 @@ test('selected label files are decoded and deduplicated without a camera or HTTP
     ];
     elements.files.value = 'sku-0001.png';
     await readFiles();
-    assert.equal(elements.done.href, '#wms-scan=file-session:2000000000015,2000000000022');
+    assert.deepEqual(elements.done.clicks, ['#wms-scan=file-session:2000000000015,2000000000022']);
     assert.equal(activeUrls.size, 0);
     assert.equal(elements.files.value, '');
 });
