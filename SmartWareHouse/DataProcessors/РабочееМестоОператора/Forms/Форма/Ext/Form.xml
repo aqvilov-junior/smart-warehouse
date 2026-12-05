@@ -616,19 +616,30 @@
 				<v8:Type>cfg:CatalogRef.Товары</v8:Type>
 			</Type>
 		</Attribute>
-		<Attribute name="ВыбранныйАдрес" id="94">
+		<Attribute name="ВыбраннаяЯчейкаКарты" id="94">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Выбранный адрес</v8:content>
+					<v8:content>Выбранная ячейка карты</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
 				<v8:Type>xs:string</v8:Type>
 				<v8:StringQualifiers>
-					<v8:Length>20</v8:Length>
+					<v8:Length>36</v8:Length>
 					<v8:AllowedLength>Variable</v8:AllowedLength>
 				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="РежимАктивности" id="95">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Режим активности</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
 			</Type>
 		</Attribute>
 	</Attributes>
