@@ -71,6 +71,8 @@
 			<Metadata name="HTTPService.ГолосСклада.URLTemplate.Экран" id="48f4e67e-78d2-4b1a-a7de-fad40ee1a284"/>
 			<Metadata name="HTTPService.ГолосСклада.URLTemplate.Остатки" id="5a5db724-a7bf-43c7-b8bc-24ea0b54a90e"/>
 			<Metadata name="HTTPService.ГолосСклада.URLTemplate.Остатки.Method.Получить" id="8119f139-62fd-4221-9fa2-1fbf21e2fd62"/>
+			<Metadata name="HTTPService.ГолосСклада.URLTemplate.Запрос" id="375f066b-459d-4fb4-82bb-7727119c70c8"/>
+			<Metadata name="HTTPService.ГолосСклада.URLTemplate.Запрос.Method.Выполнить" id="bd8c5f0b-8514-4fb8-948d-612fbf55cc9d"/>
 			<Metadata name="HTTPService.ГолосСклада.URLTemplate.Экран.Method.Открыть" id="fd534258-4fe2-4a3f-b1dd-08b925cbddae"/>
 		</Metadata>
 		<Metadata name="HTTPService.ГолосСклада.Module" id="d3e1bd3d-4cac-4aa1-881b-bc6b9309ea15.0" configVersion="5ccb572749980e43b282edd34921339c00000000"/>

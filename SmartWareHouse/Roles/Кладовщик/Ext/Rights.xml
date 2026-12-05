@@ -41,6 +41,13 @@
 		</right>
 	</object>
 	<object>
+		<name>HTTPService.ГолосСклада.URLTemplate.Запрос.Method.Выполнить</name>
+		<right>
+			<name>Use</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>Subsystem.Склад</name>
 		<right>
 			<name>View</name>

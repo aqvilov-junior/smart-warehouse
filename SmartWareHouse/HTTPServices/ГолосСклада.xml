@@ -73,6 +73,35 @@
 					</Method>
 				</ChildObjects>
 			</URLTemplate>
+			<URLTemplate uuid="375f066b-459d-4fb4-82bb-7727119c70c8">
+				<Properties>
+					<Name>Запрос</Name>
+					<Synonym>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Голосовой запрос</v8:content>
+						</v8:item>
+					</Synonym>
+					<Comment/>
+					<Template>/query</Template>
+				</Properties>
+				<ChildObjects>
+					<Method uuid="bd8c5f0b-8514-4fb8-948d-612fbf55cc9d">
+						<Properties>
+							<Name>Выполнить</Name>
+							<Synonym>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Выполнить</v8:content>
+								</v8:item>
+							</Synonym>
+							<Comment/>
+							<HTTPMethod>POST</HTTPMethod>
+							<Handler>ВыполнитьГолосовойЗапрос</Handler>
+						</Properties>
+					</Method>
+				</ChildObjects>
+			</URLTemplate>
 		</ChildObjects>
 	</HTTPService>
 </MetaDataObject>
