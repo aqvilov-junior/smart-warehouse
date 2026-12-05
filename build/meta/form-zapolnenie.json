@@ -1,0 +1,27 @@
+{
+  "title": "Загрузка набора жюри",
+  "events": { "OnCreateAtServer": "ПриСозданииНаСервере" },
+  "elements": [
+    {
+      "label": "Подсказка",
+      "title": "Загружает ячейки, товары и начальные остатки из CSV набора. Прежние данные очищаются."
+    },
+    {
+      "input": "КаталогНабора",
+      "path": "КаталогНабора",
+      "title": "Каталог data набора",
+      "horizontalStretch": true
+    },
+    { "button": "Загрузить", "command": "Загрузить", "defaultButton": true },
+    { "button": "Очистить", "command": "Очистить" },
+    { "labelField": "Итог", "path": "Итог" }
+  ],
+  "attributes": [
+    { "name": "КаталогНабора", "type": "string(300)" },
+    { "name": "Итог", "type": "string(300)" }
+  ],
+  "commands": [
+    { "name": "Загрузить", "action": "ЗагрузитьНабор" },
+    { "name": "Очистить", "action": "ОчиститьСклад" }
+  ]
+}

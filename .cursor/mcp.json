@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "1c-data-mcp": {
+      "url": "http://localhost:81/wms/hs/mcp"
+    }
+  }
+}

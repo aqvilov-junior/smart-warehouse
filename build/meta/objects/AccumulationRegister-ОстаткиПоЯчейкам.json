@@ -1,0 +1,13 @@
+﻿{
+    "type":  "AccumulationRegister",
+    "name":  "ОстаткиПоЯчейкам",
+    "comment":  "Остатки товаров по адресам хранения",
+    "registerType":  "Balance",
+    "dimensions":  [
+                       "Ячейка: CatalogRef.Ячейки | master, denyIncomplete",
+                       "Товар: CatalogRef.Товары | master, denyIncomplete"
+                   ],
+    "resources":  [
+                      "Количество: Number(15,2)"
+                  ]
+}

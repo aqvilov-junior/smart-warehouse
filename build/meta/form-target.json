@@ -1,0 +1,6 @@
+{
+  "objectXml": "SmartWareHouse\\DataProcessors\\РабочееМестоОператора.xml",
+  "formName": "Форма",
+  "formJson": "build\\meta\\form-operator.json",
+  "formXml": "SmartWareHouse\\DataProcessors\\РабочееМестоОператора\\Forms\\Форма\\Ext\\Form.xml"
+}

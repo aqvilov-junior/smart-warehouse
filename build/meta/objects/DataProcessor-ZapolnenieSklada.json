@@ -1,0 +1,6 @@
+{
+  "type": "DataProcessor",
+  "name": "ЗаполнениеСклада",
+  "comment": "Начальное заполнение тестового склада",
+  "modules": false
+}
