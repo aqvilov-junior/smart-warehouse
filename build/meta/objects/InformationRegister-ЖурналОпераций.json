@@ -1,0 +1,15 @@
+﻿{
+    "type":  "InformationRegister",
+    "name":  "ЖурналОпераций",
+    "comment":  "Журнал подтверждённых складских операций",
+    "writeMode":  "RecorderSubordinate",
+    "periodicity":  "Nonperiodical",
+    "attributes":  [
+                       "ТипОперации: EnumRef.ТипыОпераций",
+                       "Товар: CatalogRef.Товары",
+                       "ЯчейкаИсточник: CatalogRef.Ячейки",
+                       "ЯчейкаНазначение: CatalogRef.Ячейки",
+                       "Количество: Number(15,2)",
+                       "ВремяОперации: DateTime"
+                   ]
+}

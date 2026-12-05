@@ -1,0 +1,101 @@
+[
+  {
+    "type": "Enum",
+    "name": "ТипыОпераций",
+    "comment": "Тип складской операции задания",
+    "values": [
+      { "name": "Размещение", "synonym": "Размещение" },
+      { "name": "Перемещение", "synonym": "Перемещение" },
+      { "name": "Отбор", "synonym": "Отбор" }
+    ]
+  },
+  {
+    "type": "Enum",
+    "name": "СтатусыЗаданий",
+    "comment": "Статус выполнения задания",
+    "values": [
+      { "name": "Новое", "synonym": "Новое" },
+      { "name": "Выполнено", "synonym": "Выполнено" }
+    ]
+  },
+  {
+    "type": "Catalog",
+    "name": "Ячейки",
+    "comment": "Адреса хранения на складе",
+    "codeLength": 10,
+    "descriptionLength": 25,
+    "attributes": [
+      "Зона: String(2) | index",
+      "Ряд: Number(3,0)",
+      "Позиция: Number(3,0)"
+    ]
+  },
+  {
+    "type": "Catalog",
+    "name": "Товары",
+    "comment": "Товарные позиции склада",
+    "codeLength": 12,
+    "descriptionLength": 100,
+    "attributes": [
+      "Штрихкод: String(50) | index",
+      "Артикул: String(25)",
+      "ЕдиницаИзмерения: String(10)"
+    ]
+  },
+  {
+    "type": "AccumulationRegister",
+    "name": "ОстаткиПоЯчейкам",
+    "comment": "Остатки товаров по адресам хранения",
+    "registerType": "Balance",
+    "dimensions": [
+      "Ячейка: CatalogRef.Ячейки | master, denyIncomplete",
+      "Товар: CatalogRef.Товары | master, denyIncomplete"
+    ],
+    "resources": [
+      "Количество: Number(15,2)"
+    ]
+  },
+  {
+    "type": "InformationRegister",
+    "name": "ЖурналОпераций",
+    "comment": "Журнал подтверждённых складских операций",
+    "writeMode": "RecorderSubordinate",
+    "periodicity": "Nonperiodical",
+    "attributes": [
+      "ТипОперации: EnumRef.ТипыОпераций",
+      "Товар: CatalogRef.Товары",
+      "ЯчейкаИсточник: CatalogRef.Ячейки",
+      "ЯчейкаНазначение: CatalogRef.Ячейки",
+      "Количество: Number(15,2)",
+      "ВремяОперации: DateTime"
+    ]
+  },
+  {
+    "type": "Document",
+    "name": "ЗаданиеНаОперацию",
+    "comment": "Задание кладовщику на складскую операцию",
+    "numberLength": 9,
+    "attributes": [
+      "ТипОперации: EnumRef.ТипыОпераций | req, index",
+      "Товар: CatalogRef.Товары | req, index",
+      "ЯчейкаИсточник: CatalogRef.Ячейки | index",
+      "ЯчейкаНазначение: CatalogRef.Ячейки | index",
+      "КоличествоПлан: Number(15,2) | req, nonneg",
+      "Количество: Number(15,2) | nonneg",
+      "Статус: EnumRef.СтатусыЗаданий | req, index",
+      "ВремяВыполнения: DateTime",
+      "ОперацияВыполнена: Boolean",
+      "Комментарий: String(200)"
+    ],
+    "registerRecords": [
+      "AccumulationRegister.ОстаткиПоЯчейкам",
+      "InformationRegister.ЖурналОпераций"
+    ]
+  },
+  {
+    "type": "CommonModule",
+    "name": "СкладскиеОперации",
+    "comment": "Складские операции: остатки, выполнение заданий, тестовый склад",
+    "context": "server"
+  }
+]
