@@ -203,6 +203,27 @@
 					<ContextMenu name="КарточкаТоварКонтекстноеМеню" id="42"/>
 					<ExtendedTooltip name="КарточкаТоварРасширеннаяПодсказка" id="43"/>
 				</InputField>
+				<InputField name="КарточкаШтрихкод" id="72">
+					<DataPath>Задания.СчитанныйКод</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Штрихкод товара</v8:content>
+						</v8:item>
+					</Title>
+					<HorizontalStretch>true</HorizontalStretch>
+					<InputHint>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>13 цифр для размещения и отбора</v8:content>
+						</v8:item>
+					</InputHint>
+					<ContextMenu name="КарточкаШтрихкодКонтекстноеМеню" id="73"/>
+					<ExtendedTooltip name="КарточкаШтрихкодРасширеннаяПодсказка" id="74"/>
+					<Events>
+						<Event name="OnChange">КарточкаШтрихкодПриИзменении</Event>
+					</Events>
+				</InputField>
 				<InputField name="КарточкаФакт" id="47">
 					<DataPath>Задания.КоличествоФакт</DataPath>
 					<Title>
@@ -330,6 +351,15 @@
 							<v8:FractionDigits>2</v8:FractionDigits>
 							<v8:AllowedSign>Any</v8:AllowedSign>
 						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="СчитанныйКод" id="62">
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
 					</Type>
 				</Column>
 			</Columns>
