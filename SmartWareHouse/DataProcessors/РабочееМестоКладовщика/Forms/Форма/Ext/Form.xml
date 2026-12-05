@@ -14,6 +14,7 @@
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
 	<Events>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="OnClose">ПриЗакрытии</Event>
 	</Events>
 	<ChildItems>
 		<Table name="Задания" id="5">
@@ -102,6 +103,19 @@
 				</InputField>
 			</ChildItems>
 		</Table>
+		<Button name="ГолосовойЗапросКнопка" id="72">
+			<Type>UsualButton</Type>
+			<Height>2</Height>
+			<HorizontalStretch>true</HorizontalStretch>
+			<CommandName>Form.Command.ГолосовойЗапрос</CommandName>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>🎙 Спросить голосом</v8:content>
+				</v8:item>
+			</Title>
+			<ExtendedTooltip name="ГолосовойЗапросКнопкаРасширеннаяПодсказка" id="73"/>
+		</Button>
 		<LabelField name="Сообщение" id="50">
 			<DataPath>Сообщение</DataPath>
 			<TitleLocation>None</TitleLocation>
@@ -368,6 +382,15 @@
 				</v8:item>
 			</Title>
 			<Action>ПодтвердитьЗадание</Action>
+		</Command>
+		<Command name="ГолосовойЗапрос" id="65">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Спросить голосом</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ГолосовойЗапрос</Action>
 		</Command>
 	</Commands>
 </Form>

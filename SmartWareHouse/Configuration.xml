@@ -160,7 +160,7 @@
 				</app:functionality>
 				<app:functionality>
 					<app:functionality>Microphone</app:functionality>
-					<app:use>false</app:use>
+					<app:use>true</app:use>
 				</app:functionality>
 				<app:functionality>
 					<app:functionality>MusicLibrary</app:functionality>
@@ -216,7 +216,7 @@
 				</app:functionality>
 				<app:functionality>
 					<app:functionality>SpeechToText</app:functionality>
-					<app:use>false</app:use>
+					<app:use>true</app:use>
 				</app:functionality>
 				<app:functionality>
 					<app:functionality>Geofences</app:functionality>
@@ -232,7 +232,7 @@
 				</app:functionality>
 				<app:functionality>
 					<app:functionality>TextToSpeech</app:functionality>
-					<app:use>false</app:use>
+					<app:use>true</app:use>
 				</app:functionality>
 			</UsedMobileApplicationFunctionalities>
 			<StandaloneConfigurationRestrictionRoles/>
@@ -267,7 +267,10 @@
 			<Subsystem>Склад</Subsystem>
 			<Role>ПолныеПрава</Role>
 			<Role>Оператор</Role>
+			<Role>Кладовщик</Role>
+			<CommonTemplate>ЭкранГолосовогоЗапроса</CommonTemplate>
 			<CommonModule>СкладскиеОперации</CommonModule>
+			<HTTPService>ГолосСклада</HTTPService>
 			<Catalog>Товары</Catalog>
 			<Catalog>Ячейки</Catalog>
 			<Document>ЗаданиеНаОперацию</Document>
