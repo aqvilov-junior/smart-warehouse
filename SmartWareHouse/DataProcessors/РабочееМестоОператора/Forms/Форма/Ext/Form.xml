@@ -1,12 +1,14 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.22">
 	<Title>
 		<v8:item>
 			<v8:lang>ru</v8:lang>
 			<v8:content>Рабочее место оператора</v8:content>
 		</v8:item>
 	</Title>
+	<WindowOpeningMode>DontBlock</WindowOpeningMode>
 	<AutoTitle>false</AutoTitle>
+	<Group>Vertical</Group>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
 	<Events>
 		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
@@ -14,6 +16,7 @@
 	<ChildItems>
 		<UsualGroup name="ГруппаПоиска" id="1">
 			<Group>Horizontal</Group>
+			<Representation>WeakSeparation</Representation>
 			<ShowTitle>false</ShowTitle>
 			<ExtendedTooltip name="ГруппаПоискаРасширеннаяПодсказка" id="2"/>
 			<ChildItems>
@@ -30,6 +33,7 @@
 					<ExtendedTooltip name="СтрокаПоискаРасширеннаяПодсказка" id="5"/>
 				</InputField>
 				<Button name="Найти" id="6">
+					<Type>UsualButton</Type>
 					<CommandName>Form.Command.Найти</CommandName>
 					<ExtendedTooltip name="НайтиРасширеннаяПодсказка" id="7"/>
 				</Button>
@@ -37,7 +41,10 @@
 		</UsualGroup>
 		<Table name="НайденныеТовары" id="8">
 			<Height>6</Height>
+			<RowSelectionMode>Cell</RowSelectionMode>
+			<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 			<DataPath>НайденныеТовары</DataPath>
+			<RowFilter xsi:nil="true"/>
 			<ContextMenu name="НайденныеТоварыКонтекстноеМеню" id="9"/>
 			<AutoCommandBar name="НайденныеТоварыКоманднаяПанель" id="10"/>
 			<ExtendedTooltip name="НайденныеТоварыРасширеннаяПодсказка" id="11"/>
@@ -103,7 +110,10 @@
 		</LabelDecoration>
 		<Table name="Остатки" id="36">
 			<Height>5</Height>
+			<RowSelectionMode>Cell</RowSelectionMode>
+			<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
 			<DataPath>Остатки</DataPath>
+			<RowFilter xsi:nil="true"/>
 			<ContextMenu name="ОстаткиКонтекстноеМеню" id="37"/>
 			<AutoCommandBar name="ОстаткиКоманднаяПанель" id="38"/>
 			<ExtendedTooltip name="ОстаткиРасширеннаяПодсказка" id="39"/>
@@ -156,6 +166,7 @@
 		</LabelDecoration>
 		<UsualGroup name="ГруппаЗадания" id="58">
 			<Group>Horizontal</Group>
+			<Representation>WeakSeparation</Representation>
 			<ShowTitle>false</ShowTitle>
 			<ExtendedTooltip name="ГруппаЗаданияРасширеннаяПодсказка" id="59"/>
 			<ChildItems>
@@ -206,6 +217,7 @@
 					<ExtendedTooltip name="КоличествоПланРасширеннаяПодсказка" id="71"/>
 				</InputField>
 				<Button name="Создать" id="72">
+					<Type>UsualButton</Type>
 					<CommandName>Form.Command.СоздатьЗадание</CommandName>
 					<ExtendedTooltip name="СоздатьРасширеннаяПодсказка" id="73"/>
 				</Button>
