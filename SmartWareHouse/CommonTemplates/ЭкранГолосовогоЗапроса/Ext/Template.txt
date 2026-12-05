@@ -24,6 +24,7 @@
     #result { margin-top: 1rem; padding: 1rem; background: white; border: 1px solid #cdd8cf; border-radius: .6rem; }
     #items { list-style: none; margin: 0 0 1rem; padding: 0; }
     #items li { display: flex; gap: .75rem; justify-content: space-between; padding: .55rem 0; border-top: 1px solid #dfe6de; }
+    #items .product-cell { padding-left: 1rem; }
     #items strong { white-space: nowrap; }
     #task-list, #positions { list-style: none; padding: 0; margin: .75rem 0; }
     #task-list li, #positions li { padding: .5rem 0; border-top: 1px solid #dfe6de; }
@@ -69,10 +70,10 @@
     <p>Скажите «Остатки в ячейке А-1-1» или «Следующая позиция».</p>
     <button id="voice" type="button">Спросить голосом</button>
     <form id="lookup">
-      <label for="address">Или введите адрес ячейки</label>
+      <label for="address">Или введите адрес ячейки, название или артикул товара</label>
       <div class="entry">
-        <input id="address" placeholder="A-1-1" autocomplete="off" maxlength="80">
-        <button type="submit">Проверить</button>
+        <input id="address" placeholder="A-1-1 или кухонные губки" autocomplete="off" maxlength="200">
+        <button type="submit">Найти</button>
       </div>
     </form>
     <p id="status" role="status"></p>
@@ -87,19 +88,17 @@
     "use strict";
 
     const voice = document.getElementById("voice");
-    const addressField = document.getElementById("address");
+    const queryField = document.getElementById("address");
     const status = document.getElementById("status");
     const result = document.getElementById("result");
     const replay = document.getElementById("replay");
+    const itemsList = document.getElementById("items");
     const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     const canSpeak = Boolean(window.speechSynthesis && window.SpeechSynthesisUtterance);
     const serviceRoot = new URL(location.pathname.replace(/app\/?$/, ""), location.origin);
     const numberFormat = new Intl.NumberFormat("ru-RU");
     const unitForms = { one: "единица", few: "единицы", many: "единиц", other: "единицы" };
     const pluralRules = new Intl.PluralRules("ru-RU");
-    const zones = { a: "A", а: "A", b: "B", в: "B", б: "B", бэ: "B", вэ: "B" };
-    const numbers = { ноль: "0", один: "1", одна: "1", два: "2", две: "2",
-      три: "3", четыре: "4", пять: "5", шесть: "6", семь: "7", восемь: "8", девять: "9" };
     let request;
     let spokenAnswer = "";
     let speakTaskPosition;
@@ -147,25 +146,32 @@
       status.textContent = message;
     }
 
-    async function lookup(address) {
-      resetResult(`Ищу остатки в ячейке ${address}…`);
+    async function lookup(phrases, manual = false) {
+      resetResult("Проверяю остатки…");
       const controller = new AbortController();
       request = controller;
       try {
-        const response = await fetch(new URL(`stock/${encodeURIComponent(address)}`, serviceRoot), {
+        const url = new URL(manual ? "query?manual=1" : "query", serviceRoot);
+        const response = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json; charset=utf-8" },
+          body: JSON.stringify(phrases),
           signal: controller.signal,
           cache: "no-store",
         });
         if (controller.signal.aborted) return;
-        if (response.status === 404) {
-          status.textContent = `Ячейка ${address} не найдена.`;
-          return;
-        }
-        if (!response.ok) throw new Error("Запрос завершился ошибкой");
-
         const stock = await response.json();
         if (controller.signal.aborted) return;
-        showStock(stock);
+        if (stock.address) queryField.value = stock.address;
+        if (stock.error) {
+          status.textContent = stock.error;
+        } else if (!response.ok) {
+          throw new Error("Запрос завершился ошибкой");
+        } else if (stock.products) {
+          showProducts(stock.products);
+        } else {
+          showCell(stock);
+        }
       } catch (error) {
         if (!controller.signal.aborted) {
           status.textContent = "Не удалось получить остатки из 1С. Проверьте подключение и повторите запрос.";
@@ -175,29 +181,56 @@
       }
     }
 
-    function showStock({ address, items }) {
-      document.getElementById("cell").textContent = `Ячейка ${address}`;
-      const itemsList = document.getElementById("items");
+    function showCell({ address, items }) {
       itemsList.replaceChildren();
       const spokenItems = items.map(({ name, quantity }) => {
-        const item = document.createElement("li");
-        const itemName = document.createElement("span");
-        const amount = document.createElement("strong");
-        const formatted = numberFormat.format(quantity);
-        itemName.textContent = name;
-        amount.textContent = `${formatted} ед.`;
-        item.append(itemName, amount);
-        itemsList.append(item);
-        return `${name}, ${formatted} ${unitForms[pluralRules.select(quantity)]}`;
+        addStockLine(name, quantity);
+        return `${name}, ${spokenQuantity(quantity)}`;
       });
+      const cell = `Ячейка ${spokenAddress(address)}`;
+      showResult(`Ячейка ${address}`, spokenItems.length ? `${cell}. ${spokenItems.join(". ")}.` : `${cell} пуста.`,
+        items.length === 0);
+    }
 
-      const [zone, row, position] = address.split("-");
-      const spokenCell = `${zone === "A" ? "А" : "Бэ"}, ${row}, ${position}`;
-      spokenAnswer = spokenItems.length
-        ? `Ячейка ${spokenCell}. ${spokenItems.join(". ")}.`
-        : `Ячейка ${spokenCell} пуста.`;
+    function showProducts(products) {
+      itemsList.replaceChildren();
+      const answers = [];
+      for (const { name, sku, quantity, cells } of products) {
+        addStockLine(`${name} (${sku})`, quantity, "Всего ");
+        answers.push(`${name}, артикул ${sku}, всего ${spokenQuantity(quantity)}`);
+        if (!cells.length) answers.push("Товара нет в ячейках");
+        for (const cell of cells) {
+          addStockLine(cell.address, cell.quantity, "", "product-cell");
+          answers.push(`Ячейка ${spokenAddress(cell.address)}, ${spokenQuantity(cell.quantity)}`);
+        }
+      }
+      showResult("Остатки товара", `${answers.join(". ")}.`);
+    }
 
-      document.getElementById("empty").hidden = items.length > 0;
+    function addStockLine(label, quantity, prefix = "", className = "") {
+      const item = document.createElement("li");
+      item.className = className;
+      const name = document.createElement("span");
+      name.textContent = label;
+      const amount = document.createElement("strong");
+      amount.textContent = `${prefix}${numberFormat.format(quantity)} ед.`;
+      item.append(name, amount);
+      itemsList.append(item);
+    }
+
+    function spokenAddress(address) {
+      const [zone, ...positions] = address.split("-");
+      return [{ A: "А", B: "Бэ" }[zone] ?? zone, ...positions].join(", ");
+    }
+
+    function spokenQuantity(quantity) {
+      return `${numberFormat.format(quantity)} ${unitForms[pluralRules.select(quantity)]}`;
+    }
+
+    function showResult(title, speech, emptyCell = false) {
+      document.getElementById("cell").textContent = title;
+      document.getElementById("empty").hidden = !emptyCell;
+      spokenAnswer = speech;
       replay.hidden = !canSpeak;
       status.textContent = canSpeak ? "" : "На этом устройстве озвучивание недоступно.";
       result.hidden = false;
@@ -206,17 +239,20 @@
 
     document.getElementById("lookup").addEventListener("submit", event => {
       event.preventDefault();
-      const address = parseAddress(addressField.value);
-      if (address) lookup(address);
-      else resetResult("Введите адрес ячейки, например A-1-1.");
+      const query = queryField.value.trim();
+      if (!query) {
+        resetResult("Введите адрес ячейки, название или артикул товара.");
+        return;
+      }
+      lookup([query], true);
     });
     replay.addEventListener("click", speakAnswer);
 
     if (!Recognition || !window.isSecureContext) {
       voice.disabled = true;
       status.textContent = window.isSecureContext
-        ? "Этот браузер не поддерживает распознавание речи. Введите адрес вручную."
-        : "Для микрофона откройте WMS по HTTPS. Сейчас можно ввести адрес вручную.";
+        ? "Этот браузер не поддерживает распознавание речи. Введите запрос вручную."
+        : "Для микрофона откройте WMS по HTTPS. Сейчас можно ввести запрос вручную.";
     } else {
       const recognition = new Recognition();
       recognition.lang = "ru-RU";
@@ -237,16 +273,16 @@
         addressField.value = address;
         lookup(address);
       };
-      recognition.onnomatch = () => resetResult("Команда не распознана. Повторите фразу.");
+      recognition.onnomatch = () => resetResult("Адрес не распознан. Повторите фразу.");
       recognition.onerror = event => {
         const errors = {
           "not-allowed": "Разрешите доступ к микрофону в браузере.",
           "service-not-allowed": "Браузер заблокировал службу распознавания речи.",
           "no-speech": "Речь не слышна. Повторите фразу.",
           "audio-capture": "Браузер не видит микрофон.",
-          network: "Служба распознавания недоступна. Проверьте интернет или введите адрес.",
+          network: "Служба распознавания недоступна. Проверьте интернет или введите запрос.",
         };
-        resetResult(errors[event.error] || "Речь не распознана. Повторите фразу или введите адрес.");
+        resetResult(errors[event.error] || "Речь не распознана. Повторите фразу или введите запрос.");
       };
       recognition.onend = () => {
         voice.disabled = false;
