@@ -52,16 +52,19 @@
 			<ExtendedTooltip name="ЗаголовокКартыРасширеннаяПодсказка" id="79"/>
 		</LabelDecoration>
 		<Button name="КнопкаОбновитьКарту" id="80">
+			<Type>UsualButton</Type>
 			<CommandName>Form.Command.ОбновитьКарту</CommandName>
 			<ExtendedTooltip name="КнопкаОбновитьКартуРасширеннаяПодсказка" id="81"/>
 		</Button>
 		<HTMLDocumentField name="КартаСклада" id="82">
 			<DataPath>КартаHTML</DataPath>
 			<Height>16</Height>
-			<HorizontalStretch>true</HorizontalStretch>
 			<Output>Enable</Output>
 			<ContextMenu name="КартаСкладаКонтекстноеМеню" id="83"/>
 			<ExtendedTooltip name="КартаСкладаРасширеннаяПодсказка" id="84"/>
+			<Events>
+				<Event name="OnClick">КартаСкладаПриНажатии</Event>
+			</Events>
 		</HTMLDocumentField>
 		<Table name="НайденныеТовары" id="8">
 			<Height>6</Height>
@@ -214,8 +217,12 @@
 						</v8:item>
 					</Title>
 					<ClearButton>true</ClearButton>
+					<ListChoiceMode>true</ListChoiceMode>
 					<ContextMenu name="ЯчейкаИсточникКонтекстноеМеню" id="64"/>
 					<ExtendedTooltip name="ЯчейкаИсточникРасширеннаяПодсказка" id="65"/>
+					<Events>
+						<Event name="StartChoice">ЯчейкаИсточникНачалоВыбора</Event>
+					</Events>
 				</InputField>
 				<InputField name="ЯчейкаНазначение" id="66">
 					<DataPath>ЯчейкаНазначение</DataPath>
@@ -248,6 +255,7 @@
 			</ChildItems>
 		</UsualGroup>
 		<Button name="КнопкаПровестиПеремещение" id="85">
+			<Type>UsualButton</Type>
 			<CommandName>Form.Command.ПровестиПеремещение</CommandName>
 			<ExtendedTooltip name="КнопкаПровестиПеремещениеРасширеннаяПодсказка" id="86"/>
 		</Button>
@@ -448,6 +456,21 @@
 			</Title>
 			<Type>
 				<v8:Type>cfg:CatalogRef.Товары</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ВыбранныйАдрес" id="94">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбранный адрес</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>20</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
 			</Type>
 		</Attribute>
 	</Attributes>
