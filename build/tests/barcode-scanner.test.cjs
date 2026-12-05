@@ -127,6 +127,41 @@ test('a late detector error cannot close a newer camera and unloading leaves the
     assert.deepEqual(stopped, [1, 1]);
 });
 
+test('a camera session reports an unreadable label once per interval', async () => {
+    const scanner = loadScanner();
+    const { elements, listeners } = createScannerElements();
+    Object.assign(elements.preview, { videoWidth: 640, play: async () => {} });
+    const doc = {
+        body: { dataset: { limit: '20', session: 'camera-session' } },
+        getElementById(id) { return elements[id]; },
+        createElement() { return { getContext: () => ({}) }; },
+        addEventListener() {},
+    };
+    let time = 0;
+    scanner.Date = { now: () => time };
+    let frame;
+    const win = {
+        isSecureContext: true,
+        navigator: { mediaDevices: { getUserMedia: async () => ({ getTracks: () => [] }) } },
+        BarcodeDetector: class {
+            static async getSupportedFormats() { return ['ean_13']; }
+            async detect() { return []; }
+        },
+        setTimeout(handler) { frame = handler; return 1; },
+        clearTimeout() {},
+        addEventListener() {},
+    };
+    scanner.setupScanner(doc, win);
+    await listeners.get('start:click')();
+    assert.deepEqual(elements.done.clicks, []);
+    time = 8100;
+    await frame();
+    assert.match(elements.status.textContent, /не удалось прочитать/i);
+    time = 9000;
+    await frame();
+    assert.deepEqual(elements.done.clicks, ['#wms-scan=camera-session:unreadable']);
+});
+
 test('selected label files are decoded and deduplicated without a camera or HTTPS', async () => {
     const scanner = loadScanner({ legacy: true });
     const { elements, listeners } = createScannerElements();
@@ -192,17 +227,21 @@ test('selected label files are decoded and deduplicated without a camera or HTTP
     elements.files.value = 'blank.png';
     await readFiles();
     assert.match(elements.status.textContent, /не удалось прочитать/i);
-    assert.deepEqual(elements.done.clicks, []);
+    assert.deepEqual(elements.done.clicks, ['#wms-scan=file-session:unreadable']);
     assert.equal(elements.files.value, '');
 
     elements.files.files = [
         Object.assign(first, { name: 'sku-0001.png', type: 'image/png' }),
         Object.assign(second, { name: 'sku-0002.png', type: 'image/png' }),
-        first
+        first,
+        blank
     ];
     elements.files.value = 'sku-0001.png';
     await readFiles();
-    assert.deepEqual(elements.done.clicks, ['#wms-scan=file-session:2000000000015,2000000000022']);
+    assert.deepEqual(elements.done.clicks, [
+        '#wms-scan=file-session:unreadable',
+        '#wms-scan=file-session:2000000000015,2000000000022,unreadable',
+    ]);
     assert.equal(activeUrls.size, 0);
     assert.equal(elements.files.value, '');
 });

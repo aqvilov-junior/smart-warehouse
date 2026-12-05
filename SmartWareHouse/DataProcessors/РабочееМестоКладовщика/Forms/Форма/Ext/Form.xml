@@ -18,178 +18,96 @@
 	<Event name="OnClose">ПриЗакрытии</Event>
 	</Events>
 	<ChildItems>
-		<Table name="Задания" id="5">
-			<CommandBarLocation>None</CommandBarLocation>
-			<ChangeRowSet>false</ChangeRowSet>
-			<ChangeRowOrder>false</ChangeRowOrder>
-			<Height>4</Height>
-			<RowSelectionMode>Cell</RowSelectionMode>
-			<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
-			<DataPath>Задания</DataPath>
-			<SearchStringLocation>None</SearchStringLocation>
-			<RowFilter xsi:nil="true"/>
-			<ContextMenu name="ЗаданияКонтекстноеМеню" id="6"/>
-			<AutoCommandBar name="ЗаданияКоманднаяПанель" id="7"/>
-			<ExtendedTooltip name="ЗаданияРасширеннаяПодсказка" id="8"/>
-			<SearchStringAddition name="ЗаданияСтрокаПоиска" id="9">
-				<AdditionSource>
-					<Item>Задания</Item>
-					<Type>SearchStringRepresentation</Type>
-				</AdditionSource>
-				<ContextMenu name="ЗаданияСтрокаПоискаКонтекстноеМеню" id="10"/>
-				<ExtendedTooltip name="ЗаданияСтрокаПоискаРасширеннаяПодсказка" id="11"/>
-			</SearchStringAddition>
-			<ViewStatusAddition name="ЗаданияСостояниеПросмотра" id="12">
-				<AdditionSource>
-					<Item>Задания</Item>
-					<Type>ViewStatusRepresentation</Type>
-				</AdditionSource>
-				<ContextMenu name="ЗаданияСостояниеПросмотраКонтекстноеМеню" id="13"/>
-				<ExtendedTooltip name="ЗаданияСостояниеПросмотраРасширеннаяПодсказка" id="14"/>
-			</ViewStatusAddition>
-			<SearchControlAddition name="ЗаданияУправлениеПоиском" id="15">
-				<AdditionSource>
-					<Item>Задания</Item>
-					<Type>SearchControl</Type>
-				</AdditionSource>
-				<ContextMenu name="ЗаданияУправлениеПоискомКонтекстноеМеню" id="16"/>
-				<ExtendedTooltip name="ЗаданияУправлениеПоискомРасширеннаяПодсказка" id="17"/>
-			</SearchControlAddition>
-			<Events>
-				<Event name="OnActivateRow">ЗаданияПриАктивизацииСтроки</Event>
-			</Events>
-			<ChildItems>
-				<CheckBoxField name="СтатусСверки" id="99">
-					<DataPath>Задания.Проверено</DataPath>
-					<ReadOnly>true</ReadOnly>
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Сверен</v8:content>
-						</v8:item>
-					</Title>
-					<TitleLocation>Right</TitleLocation>
-					<CheckBoxType>Auto</CheckBoxType>
-					<ContextMenu name="СтатусСверкиКонтекстноеМеню" id="100"/>
-					<ExtendedTooltip name="СтатусСверкиРасширеннаяПодсказка" id="101"/>
-				</CheckBoxField>
-				<InputField name="ПолеНомерЗадания" id="87">
-					<DataPath>Задания.НомерЗадания</DataPath>
-					<ReadOnly>true</ReadOnly>
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Задание №</v8:content>
-						</v8:item>
-					</Title>
-					<Width>10</Width>
-					<HorizontalStretch>false</HorizontalStretch>
-					<ContextMenu name="ПолеНомерЗаданияКонтекстноеМеню" id="88"/>
-					<ExtendedTooltip name="ПолеНомерЗаданияРасширеннаяПодсказка" id="89"/>
-				</InputField>
-				<InputField name="ПолеТипОперации" id="18">
-					<DataPath>Задания.ТипОперации</DataPath>
-					<ReadOnly>true</ReadOnly>
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Операция</v8:content>
-						</v8:item>
-					</Title>
-					<Width>9</Width>
-					<ContextMenu name="ПолеТипОперацииКонтекстноеМеню" id="19"/>
-					<ExtendedTooltip name="ПолеТипОперацииРасширеннаяПодсказка" id="20"/>
-				</InputField>
-				<InputField name="ПолеАдрес" id="21">
-					<DataPath>Задания.Адрес</DataPath>
-					<ReadOnly>true</ReadOnly>
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Адрес</v8:content>
-						</v8:item>
-					</Title>
-					<Width>9</Width>
-					<ContextMenu name="ПолеАдресКонтекстноеМеню" id="22"/>
-					<ExtendedTooltip name="ПолеАдресРасширеннаяПодсказка" id="23"/>
-				</InputField>
-				<InputField name="ПолеТовар" id="90">
-					<DataPath>Задания.Товар</DataPath>
-					<ReadOnly>true</ReadOnly>
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Товар</v8:content>
-						</v8:item>
-					</Title>
-					<Width>20</Width>
-					<ContextMenu name="ПолеТоварКонтекстноеМеню" id="91"/>
-					<ExtendedTooltip name="ПолеТоварРасширеннаяПодсказка" id="92"/>
-				</InputField>
-				<InputField name="ПолеКоличество" id="69">
-					<DataPath>Задания.КоличествоПлан</DataPath>
-					<ReadOnly>true</ReadOnly>
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>План</v8:content>
-						</v8:item>
-					</Title>
-					<Width>6</Width>
-					<HorizontalStretch>false</HorizontalStretch>
-					<Format>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>ЧДЦ=0; ЧН=0; ЧГ=0</v8:content>
-						</v8:item>
-					</Format>
-					<ContextMenu name="ПолеКоличествоКонтекстноеМеню" id="70"/>
-					<ExtendedTooltip name="ПолеКоличествоРасширеннаяПодсказка" id="71"/>
-				</InputField>
-				<InputField name="ПолеКоличествоФакт" id="93">
-					<DataPath>Задания.КоличествоФакт</DataPath>
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Факт</v8:content>
-						</v8:item>
-					</Title>
-					<Width>6</Width>
-					<HorizontalStretch>false</HorizontalStretch>
-					<ContextMenu name="ПолеКоличествоФактКонтекстноеМеню" id="94"/>
-					<ExtendedTooltip name="ПолеКоличествоФактРасширеннаяПодсказка" id="95"/>
-				</InputField>
-			</ChildItems>
-		</Table>
-		<LabelField name="ГотовностьЗадания" id="96">
-			<DataPath>ГотовностьЗадания</DataPath>
-			<TitleLocation>None</TitleLocation>
-			<ContextMenu name="ГотовностьЗаданияКонтекстноеМеню" id="97"/>
-			<ExtendedTooltip name="ГотовностьЗаданияРасширеннаяПодсказка" id="98"/>
-		</LabelField>
-		<Button name="ГолосовойЗапросКнопка" id="72">
-			<Type>UsualButton</Type>
-			<Height>2</Height>
-			<HorizontalStretch>true</HorizontalStretch>
-			<CommandName>Form.Command.ГолосовойЗапрос</CommandName>
+		<UsualGroup name="ГруппаСпискаЗаданий" id="102">
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>🎙 Спросить голосом</v8:content>
+					<v8:content>Открытые задания</v8:content>
 				</v8:item>
 			</Title>
-			<ExtendedTooltip name="ГолосовойЗапросКнопкаРасширеннаяПодсказка" id="73"/>
-		</Button>
-		<LabelField name="Сообщение" id="50">
-			<DataPath>Сообщение</DataPath>
-			<TitleLocation>None</TitleLocation>
-			<AutoMaxWidth>false</AutoMaxWidth>
-			<Height>3</Height>
-			<HorizontalStretch>true</HorizontalStretch>
-			<ContextMenu name="СообщениеКонтекстноеМеню" id="51"/>
-			<ExtendedTooltip name="СообщениеРасширеннаяПодсказка" id="52"/>
-		</LabelField>
+			<Group>Vertical</Group>
+			<ExtendedTooltip name="ГруппаСпискаЗаданийРасширеннаяПодсказка" id="103"/>
+			<ChildItems>
+				<Table name="СписокЗаданий" id="104">
+					<CommandBarLocation>None</CommandBarLocation>
+					<ReadOnly>true</ReadOnly>
+					<Height>6</Height>
+					<DataPath>СписокЗаданий</DataPath>
+					<SearchStringLocation>None</SearchStringLocation>
+					<ContextMenu name="СписокЗаданийКонтекстноеМеню" id="105"/>
+					<AutoCommandBar name="СписокЗаданийКоманднаяПанель" id="106"/>
+					<ExtendedTooltip name="СписокЗаданийРасширеннаяПодсказка" id="107"/>
+					<SearchStringAddition name="СписокЗаданийСтрокаПоиска" id="108">
+						<AdditionSource>
+							<Item>СписокЗаданий</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="СписокЗаданийСтрокаПоискаКонтекстноеМеню" id="109"/>
+						<ExtendedTooltip name="СписокЗаданийСтрокаПоискаРасширеннаяПодсказка" id="110"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="СписокЗаданийСостояниеПросмотра" id="111">
+						<AdditionSource>
+							<Item>СписокЗаданий</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="СписокЗаданийСостояниеПросмотраКонтекстноеМеню" id="112"/>
+						<ExtendedTooltip name="СписокЗаданийСостояниеПросмотраРасширеннаяПодсказка" id="113"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="СписокЗаданийУправлениеПоиском" id="114">
+						<AdditionSource>
+							<Item>СписокЗаданий</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="СписокЗаданийУправлениеПоискомКонтекстноеМеню" id="115"/>
+						<ExtendedTooltip name="СписокЗаданийУправлениеПоискомРасширеннаяПодсказка" id="116"/>
+					</SearchControlAddition>
+					<Events>
+						<Event name="Selection">СписокЗаданийВыбор</Event>
+					</Events>
+					<ChildItems>
+						<InputField name="СписокЗаданийНомер" id="117">
+							<DataPath>СписокЗаданий.Номер</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Задание №</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="СписокЗаданийНомерКонтекстноеМеню" id="118"/>
+							<ExtendedTooltip name="СписокЗаданийНомерРасширеннаяПодсказка" id="119"/>
+						</InputField>
+						<InputField name="СписокЗаданийОперация" id="120">
+							<DataPath>СписокЗаданий.Операция</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Операция</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="СписокЗаданийОперацияКонтекстноеМеню" id="121"/>
+							<ExtendedTooltip name="СписокЗаданийОперацияРасширеннаяПодсказка" id="122"/>
+						</InputField>
+						<InputField name="СписокЗаданийПозиций" id="123">
+							<DataPath>СписокЗаданий.Позиций</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Позиций</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="СписокЗаданийПозицийКонтекстноеМеню" id="124"/>
+							<ExtendedTooltip name="СписокЗаданийПозицийРасширеннаяПодсказка" id="125"/>
+						</InputField>
+					</ChildItems>
+				</Table>
+				<Button name="ОткрытьЗаданиеКнопка" id="126">
+					<CommandName>Form.Command.ОткрытьЗадание</CommandName>
+					<ExtendedTooltip name="ОткрытьЗаданиеКнопкаРасширеннаяПодсказка" id="127"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
 		<UsualGroup name="ГруппаКарточка" id="30">
+			<Visible>false</Visible>
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
@@ -198,8 +116,132 @@
 			</Title>
 			<Group>Vertical</Group>
 			<Representation>WeakSeparation</Representation>
+			<ShowTitle>false</ShowTitle>
 			<ExtendedTooltip name="ГруппаКарточкаРасширеннаяПодсказка" id="31"/>
 			<ChildItems>
+				<Button name="КСпискуЗаданийКнопка" id="128">
+					<CommandName>Form.Command.КСпискуЗаданий</CommandName>
+					<ExtendedTooltip name="КСпискуЗаданийКнопкаРасширеннаяПодсказка" id="129"/>
+				</Button>
+				<LabelField name="ГотовностьЗадания" id="96">
+					<DataPath>ГотовностьЗадания</DataPath>
+					<TitleLocation>None</TitleLocation>
+					<ContextMenu name="ГотовностьЗаданияКонтекстноеМеню" id="97"/>
+					<ExtendedTooltip name="ГотовностьЗаданияРасширеннаяПодсказка" id="98"/>
+				</LabelField>
+				<Table name="Задания" id="5">
+					<CommandBarLocation>None</CommandBarLocation>
+					<ChangeRowSet>false</ChangeRowSet>
+					<ChangeRowOrder>false</ChangeRowOrder>
+					<Height>4</Height>
+					<RowSelectionMode>Cell</RowSelectionMode>
+					<UseAlternationRowColorBWA>false</UseAlternationRowColorBWA>
+					<DataPath>Задания</DataPath>
+					<SearchStringLocation>None</SearchStringLocation>
+					<RowFilter xsi:nil="true"/>
+					<ContextMenu name="ЗаданияКонтекстноеМеню" id="6"/>
+					<AutoCommandBar name="ЗаданияКоманднаяПанель" id="7"/>
+					<ExtendedTooltip name="ЗаданияРасширеннаяПодсказка" id="8"/>
+					<SearchStringAddition name="ЗаданияСтрокаПоиска" id="9">
+						<AdditionSource>
+							<Item>Задания</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ЗаданияСтрокаПоискаКонтекстноеМеню" id="10"/>
+						<ExtendedTooltip name="ЗаданияСтрокаПоискаРасширеннаяПодсказка" id="11"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="ЗаданияСостояниеПросмотра" id="12">
+						<AdditionSource>
+							<Item>Задания</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="ЗаданияСостояниеПросмотраКонтекстноеМеню" id="13"/>
+						<ExtendedTooltip name="ЗаданияСостояниеПросмотраРасширеннаяПодсказка" id="14"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="ЗаданияУправлениеПоиском" id="15">
+						<AdditionSource>
+							<Item>Задания</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="ЗаданияУправлениеПоискомКонтекстноеМеню" id="16"/>
+						<ExtendedTooltip name="ЗаданияУправлениеПоискомРасширеннаяПодсказка" id="17"/>
+					</SearchControlAddition>
+					<ChildItems>
+						<CheckBoxField name="СтатусСверки" id="99">
+							<DataPath>Задания.Проверено</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Сверен</v8:content>
+								</v8:item>
+							</Title>
+							<TitleLocation>Right</TitleLocation>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="СтатусСверкиКонтекстноеМеню" id="100"/>
+							<ExtendedTooltip name="СтатусСверкиРасширеннаяПодсказка" id="101"/>
+						</CheckBoxField>
+						<InputField name="ПолеАдрес" id="21">
+							<DataPath>Задания.Адрес</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Адрес</v8:content>
+								</v8:item>
+							</Title>
+							<Width>9</Width>
+							<ContextMenu name="ПолеАдресКонтекстноеМеню" id="22"/>
+							<ExtendedTooltip name="ПолеАдресРасширеннаяПодсказка" id="23"/>
+						</InputField>
+						<InputField name="ПолеТовар" id="90">
+							<DataPath>Задания.Товар</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Товар</v8:content>
+								</v8:item>
+							</Title>
+							<Width>20</Width>
+							<ContextMenu name="ПолеТоварКонтекстноеМеню" id="91"/>
+							<ExtendedTooltip name="ПолеТоварРасширеннаяПодсказка" id="92"/>
+						</InputField>
+						<InputField name="ПолеКоличество" id="69">
+							<DataPath>Задания.КоличествоПлан</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>План</v8:content>
+								</v8:item>
+							</Title>
+							<Width>6</Width>
+							<HorizontalStretch>false</HorizontalStretch>
+							<Format>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>ЧДЦ=0; ЧН=0; ЧГ=0</v8:content>
+								</v8:item>
+							</Format>
+							<ContextMenu name="ПолеКоличествоКонтекстноеМеню" id="70"/>
+							<ExtendedTooltip name="ПолеКоличествоРасширеннаяПодсказка" id="71"/>
+						</InputField>
+						<InputField name="ПолеКоличествоФакт" id="93">
+							<DataPath>Задания.КоличествоФакт</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Факт</v8:content>
+								</v8:item>
+							</Title>
+							<Width>6</Width>
+							<HorizontalStretch>false</HorizontalStretch>
+							<ContextMenu name="ПолеКоличествоФактКонтекстноеМеню" id="94"/>
+							<ExtendedTooltip name="ПолеКоличествоФактРасширеннаяПодсказка" id="95"/>
+						</InputField>
+					</ChildItems>
+				</Table>
 				<UsualGroup name="ГруппаСканирования" id="75">
 					<Group>Horizontal</Group>
 					<ShowTitle>false</ShowTitle>
@@ -242,21 +284,43 @@
 					<ButtonImportance>Main</ButtonImportance>
 					<ExtendedTooltip name="ПодтвердитьКнопкаРасширеннаяПодсказка" id="66"/>
 				</Button>
-				<Button name="ОбновитьКнопка" id="67" DisplayImportance="High">
-					<Type>UsualButton</Type>
-					<Height>2</Height>
-					<HorizontalStretch>true</HorizontalStretch>
-					<CommandName>Form.Command.ОбновитьЗадания</CommandName>
-					<Title>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Обновить</v8:content>
-						</v8:item>
-					</Title>
-					<ExtendedTooltip name="ОбновитьКнопкаРасширеннаяПодсказка" id="68"/>
-				</Button>
 			</ChildItems>
 		</UsualGroup>
+		<Button name="ОбновитьКнопка" id="67" DisplayImportance="High">
+			<Type>UsualButton</Type>
+			<Height>2</Height>
+			<HorizontalStretch>true</HorizontalStretch>
+			<CommandName>Form.Command.ОбновитьЗадания</CommandName>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить</v8:content>
+				</v8:item>
+			</Title>
+			<ExtendedTooltip name="ОбновитьКнопкаРасширеннаяПодсказка" id="68"/>
+		</Button>
+		<Button name="ГолосовойЗапросКнопка" id="72">
+			<Type>UsualButton</Type>
+			<Height>2</Height>
+			<HorizontalStretch>true</HorizontalStretch>
+			<CommandName>Form.Command.ГолосовойЗапрос</CommandName>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>🎙 Спросить голосом</v8:content>
+				</v8:item>
+			</Title>
+			<ExtendedTooltip name="ГолосовойЗапросКнопкаРасширеннаяПодсказка" id="73"/>
+		</Button>
+		<LabelField name="Сообщение" id="50">
+			<DataPath>Сообщение</DataPath>
+			<TitleLocation>None</TitleLocation>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<Height>3</Height>
+			<HorizontalStretch>true</HorizontalStretch>
+			<ContextMenu name="СообщениеКонтекстноеМеню" id="51"/>
+			<ExtendedTooltip name="СообщениеРасширеннаяПодсказка" id="52"/>
+		</LabelField>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="Задания" id="53">
@@ -432,6 +496,63 @@
 				</v8:StringQualifiers>
 			</Type>
 		</Attribute>
+		<Attribute name="ОткрытоеЗадание" id="205">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открытое задание</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DocumentRef.ЗаданиеНаОперацию</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="СписокЗаданий" id="206">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Список заданий</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Задание" id="1">
+					<Type>
+						<v8:Type>cfg:DocumentRef.ЗаданиеНаОперацию</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Номер" id="2">
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>32</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Операция" id="3">
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>30</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Позиций" id="4">
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>8</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="ОбновитьЗадания" id="63">
@@ -478,6 +599,24 @@
 				</v8:item>
 			</Title>
 			<Action>ГолосовойЗапрос</Action>
+		</Command>
+		<Command name="ОткрытьЗадание" id="201">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Открыть задание</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ОткрытьЗадание</Action>
+		</Command>
+		<Command name="КСпискуЗаданий" id="202">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>К списку заданий</v8:content>
+				</v8:item>
+			</Title>
+			<Action>КСпискуЗаданий</Action>
 		</Command>
 	</Commands>
 </Form>

@@ -143,7 +143,7 @@ function setupBarcodeScanner(document, window, {
         files.value = '';
         status.textContent = unreadableFiles ? unreadable : '';
         try {
-            if (codes.size > 0) await onCodes(Array.from(codes));
+            await onCodes(Array.from(codes), unreadableFiles > 0);
         } finally {
             if (run === activeRun) {
                 start.disabled = false;
@@ -189,6 +189,7 @@ function setupBarcodeScanner(document, window, {
             status.textContent = 'Наведите камеру на этикетку.';
             let lastCode;
             let emptySince;
+            let unreadableReported = false;
 
             async function scanFrame() {
                 if (run !== activeRun) return;
@@ -217,6 +218,7 @@ function setupBarcodeScanner(document, window, {
                     if (isValidEAN13(code)) {
                         const released = emptySince !== undefined && now - emptySince >= 1200;
                         emptySince = undefined;
+                        unreadableReported = false;
                         status.textContent = '';
                         if (code !== lastCode || released) {
                             lastCode = code;
@@ -225,7 +227,11 @@ function setupBarcodeScanner(document, window, {
                         }
                     } else {
                         if (emptySince === undefined) emptySince = now;
-                        if (now - emptySince >= 8000) status.textContent = unreadable;
+                        if (!unreadableReported && now - emptySince >= 8000) {
+                            unreadableReported = true;
+                            status.textContent = unreadable;
+                            await onCodes([], true);
+                        }
                     }
                     if (run === activeRun) timer = window.setTimeout(scanFrame, 160);
                 } catch {

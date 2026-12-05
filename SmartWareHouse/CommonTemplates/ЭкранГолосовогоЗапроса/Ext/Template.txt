@@ -53,9 +53,9 @@
       <ul id="positions"></ul>
       <p id="task-progress" role="status"></p>
       <button id="next-position" type="button" hidden>Озвучить следующую позицию</button>
-      <p id="scan-error" role="alert"></p>
       <div id="scan-choice"></div>
       <video id="barcode-video" autoplay muted playsinline hidden></video>
+      <p id="scan-error" role="alert"></p>
       <p id="scan-status" role="status"></p>
       <label for="barcode-files">Изображение этикетки</label>
       <input id="barcode-files" type="file" accept="image/*">

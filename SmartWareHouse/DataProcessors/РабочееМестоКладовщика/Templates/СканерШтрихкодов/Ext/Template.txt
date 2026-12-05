@@ -51,8 +51,9 @@ function setupScanner(document, window) {
         fileLimit: limit,
         singleScan: limit === 1,
         watchVisibility: false,
-        onCodes(codes) {
-            link.href = resultPrefix + codes.join(',');
+        onCodes(codes, unreadable) {
+            const result = unreadable ? [...codes, 'unreadable'] : codes;
+            link.href = resultPrefix + result.join(',');
             link.click();
         }
     });
