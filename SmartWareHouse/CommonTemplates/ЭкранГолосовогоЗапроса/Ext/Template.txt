@@ -67,7 +67,7 @@
       </div>
     </section>
     <h2 id="voice-title">Голосовой помощник</h2>
-    <p>Скажите «Остатки в ячейке А-1-1» или «Следующая позиция».</p>
+    <p>Скажите «Остатки в ячейке А-1-1», назовите товар или скажите «Следующая позиция».</p>
     <button id="voice" type="button">Спросить голосом</button>
     <form id="lookup">
       <label for="address">Или введите адрес ячейки, название или артикул товара</label>
@@ -102,29 +102,6 @@
     let request;
     let spokenAnswer = "";
     let speakTaskPosition;
-
-    function parseAddress(text, spoken = false) {
-      let normalized = text.toLowerCase().trim().replace(/[.?!,]+$/, "");
-      const command = /^остатки\s+в\s+ячейке\s*/;
-      if (spoken && !command.test(normalized)) return null;
-
-      normalized = normalized.replace(command, "")
-        .replace(/[–—−]/g, "-")
-        .replace(/\s+(?:тире|дефис)\s+/g, "-")
-        .replace(/[\s-]*-[\s-]*/g, " ")
-        .trim();
-
-      const parts = normalized.match(/^(бэ|вэ|[abавб])\s*(\d{2})$/)
-        || normalized.match(/^(бэ|вэ|[abавб])\s*([^\s]+)\s+([^\s]+)$/);
-      if (!parts) return null;
-
-      const digits = parts.length === 3 ? [...parts[2]] : parts.slice(2);
-      const positions = digits.map(token => numbers[token] ?? token);
-      if (!positions.every(position => /^\d{1,2}$/.test(position) && Number(position) > 0)) {
-        return null;
-      }
-      return [zones[parts[1]], ...positions.map(Number)].join("-");
-    }
 
     function speakText(text) {
       if (!canSpeak || !text) return;
@@ -265,13 +242,7 @@
           speakTaskPosition();
           return;
         }
-        const address = alternatives.map(item => parseAddress(item.transcript, true)).find(Boolean);
-        if (!address) {
-          resetResult("Команда не распознана. Скажите «Остатки в ячейке А-1-1».");
-          return;
-        }
-        addressField.value = address;
-        lookup(address);
+        lookup(alternatives.map(item => item.transcript));
       };
       recognition.onnomatch = () => resetResult("Адрес не распознан. Повторите фразу.");
       recognition.onerror = event => {
