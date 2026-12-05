@@ -216,13 +216,121 @@
 					<ContextMenu name="КоличествоПланКонтекстноеМеню" id="70"/>
 					<ExtendedTooltip name="КоличествоПланРасширеннаяПодсказка" id="71"/>
 				</InputField>
-				<Button name="Создать" id="72">
-					<Type>UsualButton</Type>
-					<CommandName>Form.Command.СоздатьЗадание</CommandName>
-					<ExtendedTooltip name="СоздатьРасширеннаяПодсказка" id="73"/>
+				<Button name="ДобавитьТоварВСостав" id="77">
+					<CommandName>Form.Command.ДобавитьПозицию</CommandName>
+					<ExtendedTooltip name="ДобавитьТоварВСоставРасширеннаяПодсказка" id="78"/>
 				</Button>
 			</ChildItems>
 		</UsualGroup>
+		<Table name="ПозицииЗадания" id="79">
+			<ReadOnly>true</ReadOnly>
+			<ChangeRowSet>false</ChangeRowSet>
+			<Height>4</Height>
+			<DataPath>ПозицииЗадания</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Состав задания</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="ПозицииЗаданияКонтекстноеМеню" id="80"/>
+			<AutoCommandBar name="ПозицииЗаданияКоманднаяПанель" id="81"/>
+			<ExtendedTooltip name="ПозицииЗаданияРасширеннаяПодсказка" id="82"/>
+			<SearchStringAddition name="ПозицииЗаданияСтрокаПоиска" id="83">
+				<AdditionSource>
+					<Item>ПозицииЗадания</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ПозицииЗаданияСтрокаПоискаКонтекстноеМеню" id="84"/>
+				<ExtendedTooltip name="ПозицииЗаданияСтрокаПоискаРасширеннаяПодсказка" id="85"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ПозицииЗаданияСостояниеПросмотра" id="86">
+				<AdditionSource>
+					<Item>ПозицииЗадания</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ПозицииЗаданияСостояниеПросмотраКонтекстноеМеню" id="87"/>
+				<ExtendedTooltip name="ПозицииЗаданияСостояниеПросмотраРасширеннаяПодсказка" id="88"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ПозицииЗаданияУправлениеПоиском" id="89">
+				<AdditionSource>
+					<Item>ПозицииЗадания</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ПозицииЗаданияУправлениеПоискомКонтекстноеМеню" id="90"/>
+				<ExtendedTooltip name="ПозицииЗаданияУправлениеПоискомРасширеннаяПодсказка" id="91"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<InputField name="ПозицияКодТовара" id="106">
+					<DataPath>ПозицииЗадания.КодТовара</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Код товара</v8:content>
+						</v8:item>
+					</Title>
+					<Width>12</Width>
+					<HorizontalStretch>false</HorizontalStretch>
+					<ContextMenu name="ПозицияКодТовараКонтекстноеМеню" id="107"/>
+					<ExtendedTooltip name="ПозицияКодТовараРасширеннаяПодсказка" id="108"/>
+				</InputField>
+				<InputField name="ПозицияТовар" id="92">
+					<DataPath>ПозицииЗадания.Товар</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Товар</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ПозицияТоварКонтекстноеМеню" id="93"/>
+					<ExtendedTooltip name="ПозицияТоварРасширеннаяПодсказка" id="94"/>
+				</InputField>
+				<InputField name="ПозицияИсточник" id="95">
+					<DataPath>ПозицииЗадания.ЯчейкаИсточник</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Откуда</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ПозицияИсточникКонтекстноеМеню" id="96"/>
+					<ExtendedTooltip name="ПозицияИсточникРасширеннаяПодсказка" id="97"/>
+				</InputField>
+				<InputField name="ПозицияНазначение" id="98">
+					<DataPath>ПозицииЗадания.ЯчейкаНазначение</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Куда</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ПозицияНазначениеКонтекстноеМеню" id="99"/>
+					<ExtendedTooltip name="ПозицияНазначениеРасширеннаяПодсказка" id="100"/>
+				</InputField>
+				<InputField name="ПозицияКоличество" id="101">
+					<DataPath>ПозицииЗадания.КоличествоПлан</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Количество</v8:content>
+						</v8:item>
+					</Title>
+					<Width>10</Width>
+					<HorizontalStretch>false</HorizontalStretch>
+					<ContextMenu name="ПозицияКоличествоКонтекстноеМеню" id="102"/>
+					<ExtendedTooltip name="ПозицияКоличествоРасширеннаяПодсказка" id="103"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+		<Button name="УбратьТоварИзСостава" id="104">
+			<CommandName>Form.Command.УбратьПозицию</CommandName>
+			<ExtendedTooltip name="УбратьТоварИзСоставаРасширеннаяПодсказка" id="105"/>
+		</Button>
+		<Button name="Создать" id="72">
+			<Type>UsualButton</Type>
+			<CommandName>Form.Command.СоздатьЗадание</CommandName>
+			<ExtendedTooltip name="СоздатьРасширеннаяПодсказка" id="73"/>
+		</Button>
 		<LabelField name="Сообщение" id="74">
 			<DataPath>Сообщение</DataPath>
 			<ContextMenu name="СообщениеКонтекстноеМеню" id="75"/>
@@ -396,6 +504,53 @@
 				</Column>
 			</Columns>
 		</Attribute>
+		<Attribute name="ПозицииЗадания" id="92">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Позиции задания</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Товар" id="1">
+					<Type>
+						<v8:Type>cfg:CatalogRef.Товары</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ЯчейкаИсточник" id="2">
+					<Type>
+						<v8:Type>cfg:CatalogRef.Ячейки</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ЯчейкаНазначение" id="3">
+					<Type>
+						<v8:Type>cfg:CatalogRef.Ячейки</v8:Type>
+					</Type>
+				</Column>
+				<Column name="КоличествоПлан" id="4">
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="КодТовара" id="5">
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>20</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="Найти" id="92">
@@ -415,6 +570,24 @@
 				</v8:item>
 			</Title>
 			<Action>СоздатьЗадание</Action>
+		</Command>
+		<Command name="ДобавитьПозицию" id="94">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Добавить товар в состав</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ДобавитьПозицию</Action>
+		</Command>
+		<Command name="УбратьПозицию" id="95">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Убрать выбранную позицию</v8:content>
+				</v8:item>
+			</Title>
+			<Action>УбратьПозицию</Action>
 		</Command>
 	</Commands>
 </Form>
