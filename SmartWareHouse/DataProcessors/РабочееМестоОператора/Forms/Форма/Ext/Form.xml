@@ -207,6 +207,9 @@
 					</Title>
 					<ContextMenu name="ТипОперацииКонтекстноеМеню" id="61"/>
 					<ExtendedTooltip name="ТипОперацииРасширеннаяПодсказка" id="62"/>
+					<Events>
+						<Event name="OnChange">ТипОперацииПриИзменении</Event>
+					</Events>
 				</InputField>
 				<InputField name="ЯчейкаИсточник" id="63">
 					<DataPath>ЯчейкаИсточник</DataPath>
