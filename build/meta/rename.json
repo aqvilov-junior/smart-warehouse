@@ -1,5 +1,0 @@
-{
-  "file": "SmartWareHouse\\CommonModules\\СкладскиеОперации\\Ext\\Module.bsl",
-  "pattern": "НайтиЯчейкуП.Адресу",
-  "replacement": "НайтиЯчейкуПоАдресу"
-}

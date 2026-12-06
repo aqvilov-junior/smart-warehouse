@@ -1,5 +1,0 @@
-[
-  { "objectPath": "SmartWareHouse\\Catalogs\\Ячейки.xml", "definition": "build\\meta\\edit-cells.json" },
-  { "objectPath": "SmartWareHouse\\Catalogs\\Товары.xml", "definition": "build\\meta\\edit-products.json" },
-  { "objectPath": "SmartWareHouse\\Documents\\ЗаданиеНаОперацию.xml", "definition": "build\\meta\\edit-document.json" }
-]
