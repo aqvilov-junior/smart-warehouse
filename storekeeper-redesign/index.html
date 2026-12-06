@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E3A5F">
+  <title>Склад WMS · Кладовщик</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- SVG icon sprite (stroke-based, no emoji) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true">
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" x2="12" y1="19" y2="22"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-place" viewBox="0 0 24 24"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M5 21h14"/></symbol>
+    <symbol id="i-move" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol>
+    <symbol id="i-pick" viewBox="0 0 24 24"><path d="m18 9-6-6-6 6"/><path d="M12 3v14"/><path d="M5 21h14"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-warehouse" viewBox="0 0 24 24"><path d="M2 20V8.4a2 2 0 0 1 1.2-1.84l8-3.2a2 2 0 0 1 1.6 0l8 3.2A2 2 0 0 1 22 8.4V20"/><path d="M2 20h20"/><path d="M5 20v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/><path d="M13 20v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></symbol>
+  </svg>
+
+  <div class="app">
+    <!-- Top app bar -->
+    <header class="topbar">
+      <div class="topbar__brand">
+        <span class="topbar__logo">
+          <svg class="icon" aria-hidden="true"><use href="#i-warehouse"/></svg>
+        </span>
+        <div class="topbar__titles">
+          <div class="topbar__title">Склад WMS</div>
+          <div class="topbar__subtitle">Рабочее место кладовщика</div>
+        </div>
+      </div>
+      <div class="topbar__actions">
+        <span class="presence" aria-hidden="true"><span class="presence__dot"></span>Онлайн</span>
+        <button class="icon-btn" type="button" aria-label="Профиль: Кладовщик" title="Кладовщик">
+          <svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main" id="main">
+      <!-- ============ SCREEN: TASKS ============ -->
+      <section class="screen" id="screen-tasks" aria-labelledby="tasks-heading">
+        <div class="screen__head">
+          <div>
+            <h1 class="screen__title" id="tasks-heading">Открытые задания</h1>
+            <p class="screen__subtitle" id="tasks-count">0 заданий ждут выполнения</p>
+          </div>
+          <button class="icon-btn icon-btn--bordered" type="button" id="refresh-tasks" aria-label="Обновить список заданий" title="Обновить">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+          </button>
+        </div>
+
+        <div class="chips" role="group" aria-label="Фильтр по типу операции" id="task-filter">
+          <button class="chip is-active" type="button" data-filter="all">Все</button>
+          <button class="chip" type="button" data-filter="placement">Размещение</button>
+          <button class="chip" type="button" data-filter="move">Перемещение</button>
+          <button class="chip" type="button" data-filter="pick">Отбор</button>
+        </div>
+
+        <div class="task-list" id="task-list" aria-live="polite"></div>
+
+        <div class="empty-state" id="tasks-empty" hidden>
+          <span class="empty-state__icon">
+            <svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg>
+          </span>
+          <h2 class="empty-state__title">Открытых заданий нет</h2>
+          <p class="empty-state__text">Оператор ещё не назначил вам задания. Нажмите «Обновить», чтобы проверить снова.</p>
+          <button class="btn btn--secondary" type="button" id="refresh-tasks-empty">Обновить список</button>
+        </div>
+      </section>
+
+      <!-- ============ SCREEN: TASK DETAIL ============ -->
+      <section class="screen" id="screen-task" hidden aria-labelledby="task-heading">
+        <div class="task-detail__top">
+          <button class="icon-btn icon-btn--bordered" type="button" id="back-to-tasks" aria-label="Назад к списку заданий">
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+          </button>
+          <div class="task-detail__title">
+            <span class="op-badge" id="task-op-badge">
+              <svg class="icon icon--sm" aria-hidden="true"><use id="task-op-icon" href="#i-place"/></svg>
+              <span id="task-op-label">Размещение</span>
+            </span>
+            <h1 class="screen__title" id="task-heading" tabindex="-1">Задание № …</h1>
+          </div>
+        </div>
+
+        <div class="progress" aria-hidden="true">
+          <div class="progress__bar"><span id="task-progress-fill" style="width:0%"></span></div>
+          <span class="progress__label" id="task-progress-label">Сверено 0 из 0</span>
+        </div>
+
+        <div class="position-list" id="position-list"></div>
+
+        <!-- Scan block -->
+        <div class="scan-block" id="scan-block">
+          <h2 class="scan-block__title">Сканирование</h2>
+          <button class="scan-button" type="button" id="scan-open">
+            <span class="scan-button__frame" aria-hidden="true">
+              <svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg>
+            </span>
+            <span class="scan-button__text">
+              <strong>Сканировать штрихкод</strong>
+              <small>Наведите камеру на этикетку EAN-13</small>
+            </span>
+          </button>
+
+          <div class="scanner-shell" id="scanner-shell" hidden>
+            <div class="scanner-viewport" id="scanner-viewport">
+              <span class="scanner-viewport__corner scanner-viewport__corner--tl"></span>
+              <span class="scanner-viewport__corner scanner-viewport__corner--tr"></span>
+              <span class="scanner-viewport__corner scanner-viewport__corner--bl"></span>
+              <span class="scanner-viewport__corner scanner-viewport__corner--br"></span>
+              <span class="scanner-viewport__line"></span>
+              <p class="scanner-viewport__hint">Камера — в демо недоступна</p>
+            </div>
+            <label class="scan-manual">
+              <span class="scan-manual__label">Введите код EAN-13 вручную</span>
+              <span class="scan-manual__row">
+                <input class="input scan-manual__input" id="task-code-input" type="text" inputmode="numeric" autocomplete="off" maxlength="13" placeholder="2000000000013">
+                <button class="btn btn--primary" type="button" id="task-code-submit">Проверить</button>
+              </span>
+            </label>
+          </div>
+
+          <div class="scan-demo">
+            <span class="scan-demo__label">Демо-коды:</span>
+            <button class="scan-demo__code" type="button" data-code="2000000000013">2000000000013</button>
+            <button class="scan-demo__code" type="button" data-code="2000000000022">2000000000022</button>
+            <button class="scan-demo__code" type="button" data-code="2000000009996">2000000009996</button>
+          </div>
+
+          <p class="scan-feedback" id="task-scan-feedback" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="task-detail__footer">
+          <button class="btn btn--primary btn--block btn--xl" type="button" id="confirm-task" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+            Подтвердить задание
+          </button>
+        </div>
+      </section>
+
+      <!-- ============ SCREEN: SCANNER ============ -->
+      <section class="screen" id="screen-scanner" hidden aria-labelledby="scanner-heading">
+        <div class="screen__head">
+          <div>
+            <h1 class="screen__title" id="scanner-heading">Сканер</h1>
+            <p class="screen__subtitle">Проверьте штрихкод товара</p>
+          </div>
+        </div>
+
+        <button class="scan-button scan-button--big" type="button" id="scanner-activate">
+          <span class="scan-button__frame" aria-hidden="true">
+            <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>
+          </span>
+          <span class="scan-button__text">
+            <strong>Открыть камеру</strong>
+            <small>Считывание штрихкода EAN-13</small>
+          </span>
+        </button>
+
+        <div class="scanner-shell" id="scanner-shell-standalone" hidden>
+          <div class="scanner-viewport">
+            <span class="scanner-viewport__corner scanner-viewport__corner--tl"></span>
+            <span class="scanner-viewport__corner scanner-viewport__corner--tr"></span>
+            <span class="scanner-viewport__corner scanner-viewport__corner--bl"></span>
+            <span class="scanner-viewport__corner scanner-viewport__corner--br"></span>
+            <span class="scanner-viewport__line"></span>
+            <p class="scanner-viewport__hint">Камера — в демо недоступна</p>
+          </div>
+        </div>
+
+        <form class="lookup" id="scanner-form">
+          <label class="lookup__label" for="standalone-code-input">Или введите код вручную</label>
+          <div class="lookup__row">
+            <input class="input" id="standalone-code-input" type="text" inputmode="numeric" autocomplete="off" maxlength="13" placeholder="2000000000013">
+            <button class="btn btn--primary" type="submit">Проверить</button>
+          </div>
+        </form>
+
+        <div class="scan-demo scan-demo--standalone">
+          <span class="scan-demo__label">Демо-коды:</span>
+          <button class="scan-demo__code" type="button" data-standalone-code="2000000000013">…013</button>
+          <button class="scan-demo__code" type="button" data-standalone-code="2000000000022">…022</button>
+          <button class="scan-demo__code" type="button" data-standalone-code="2000000009996">…996</button>
+        </div>
+
+        <p class="scan-feedback" id="standalone-feedback" role="status" aria-live="polite"></p>
+
+        <div class="result-card" id="standalone-result" hidden></div>
+      </section>
+
+      <!-- ============ SCREEN: VOICE ============ -->
+      <section class="screen" id="screen-voice" hidden aria-labelledby="voice-heading">
+        <div class="screen__head">
+          <div>
+            <h1 class="screen__title" id="voice-heading">Голосовой помощник</h1>
+            <p class="screen__subtitle">Спросите, что лежит в ячейке</p>
+          </div>
+        </div>
+
+        <div class="voice-hero">
+          <button class="mic-button" type="button" id="voice-button" aria-label="Спросить голосом">
+            <svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg>
+          </button>
+          <p class="voice-hero__hint" id="voice-hint">Скажите «Остатки в ячейке А-1-1»</p>
+          <p class="voice-hero__status" id="voice-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <form class="lookup" id="voice-form">
+          <label class="lookup__label" for="voice-input">Или введите адрес, название или артикул</label>
+          <div class="lookup__row">
+            <input class="input" id="voice-input" type="text" autocomplete="off" maxlength="200" placeholder="A-1-1 или Вода питьевая">
+            <button class="btn btn--primary" type="submit">Найти</button>
+          </div>
+        </form>
+
+        <div class="voice-demo">
+          <span class="voice-demo__label">Демо-фразы:</span>
+          <button class="voice-demo__phrase" type="button" data-phrase="Остатки в ячейке A-1-1">Остатки в ячейке A-1-1</button>
+          <button class="voice-demo__phrase" type="button" data-phrase="Остатки в ячейке A-1-3">…в A-1-3</button>
+          <button class="voice-demo__phrase" type="button" data-phrase="Вода питьевая">Вода питьевая</button>
+        </div>
+
+        <div class="result-card" id="voice-result" hidden>
+          <div class="result-card__head">
+            <h2 class="result-card__title" id="voice-result-title">Ячейка A-1-1</h2>
+            <button class="icon-btn icon-btn--bordered" type="button" id="voice-replay" aria-label="Повторить ответ голосом" title="Повторить">
+              <svg class="icon" aria-hidden="true"><use href="#i-speaker"/></svg>
+            </button>
+          </div>
+          <ul class="stock-list" id="voice-result-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom navigation -->
+    <nav class="bottomnav" aria-label="Основные разделы">
+      <button class="bottomnav__item is-active" type="button" data-nav="tasks">
+        <svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg>
+        <span>Задания</span>
+      </button>
+      <button class="bottomnav__item" type="button" data-nav="scanner">
+        <svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg>
+        <span>Сканер</span>
+      </button>
+      <button class="bottomnav__item" type="button" data-nav="voice">
+        <svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg>
+        <span>Голос</span>
+      </button>
+    </nav>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+      <span class="toast__icon">
+        <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+      </span>
+      <span class="toast__text" id="toast-text"></span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
