@@ -2,107 +2,473 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Рабочее место кладовщика</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E3A5F">
+  <title>Склад WMS · Кладовщик</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    /* ============================================================
+       Склад WMS · Рабочее место кладовщика
+       Design system: Minimalism & Swiss. Navy + green accent.
+       ============================================================ */
+    :root {
+      --primary: #1E3A5F; --primary-strong: #16304F; --on-primary: #FFFFFF;
+      --secondary: #2563EB; --on-secondary: #FFFFFF;
+      --accent: #059669; --accent-strong: #047857; --on-accent: #FFFFFF;
+      --bg: #F8FAFC; --surface: #FFFFFF;
+      --text: #0F172A; --text-muted: #475569; --text-faint: #7C8798;
+      --border: #E4E7EB; --muted: #F1F3F5;
+      --destructive: #DC2626; --destructive-soft: #FEF2F2; --destructive-border: #FECACA;
+      --success-soft: #ECFDF5; --success-border: #A7F3D0;
+      --info-soft: #EFF6FF; --info-border: #BFDBFE;
+      --violet: #6D28D9; --violet-soft: #F5F3FF;
+      --ring: #1E3A5F;
+      --font-heading: "Outfit", "Segoe UI", system-ui, sans-serif;
+      --font-body: "Work Sans", "Segoe UI", system-ui, sans-serif;
+      --space-xs: 4px; --space-sm: 8px; --space-md: 16px; --space-lg: 24px; --space-xl: 32px;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-pill: 999px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.14);
+      --topbar-h: 60px; --bottomnav-h: 64px; --content-max: 560px;
+      --dur: 180ms; --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; color: #172d27; background: #f0f3ef; font: 1rem/1.5 system-ui, sans-serif; }
-    main { max-width: 36rem; margin: auto; padding: 1.25rem; }
-    h1 { margin: 1rem 0 .4rem; font-size: 1.7rem; line-height: 1.2; }
-    h2 { margin: 0 0 .6rem; font-size: 1.25rem; }
-    p { margin: 0 0 1rem; }
-    a { color: #244b3e; }
-    button, input { min-height: 2.85rem; border: 1px solid #73877b; border-radius: .45rem; font: inherit; }
-    button { padding: .5rem .85rem; color: #172d27; background: white; cursor: pointer; }
-    button:disabled { opacity: .65; cursor: default; }
-    button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #29765d; outline-offset: 3px; }
-    #voice { width: 100%; margin-bottom: 1.2rem; color: white; background: #16392e; font-weight: 650; }
-    label { display: block; margin-bottom: .35rem; }
-    .entry { display: flex; flex-wrap: wrap; gap: .5rem; }
-    input { flex: 1 1 10rem; min-width: 0; padding: .5rem .65rem; }
-    #status { margin: .8rem 0; }
-    #result { margin-top: 1rem; padding: 1rem; background: white; border: 1px solid #cdd8cf; border-radius: .6rem; }
-    #items { list-style: none; margin: 0 0 1rem; padding: 0; }
-    #items li { display: flex; gap: .75rem; justify-content: space-between; padding: .55rem 0; border-top: 1px solid #dfe6de; }
-    #items .product-cell { padding-left: 1rem; }
-    #items strong { white-space: nowrap; }
-    #task-list, #positions { list-style: none; padding: 0; margin: .75rem 0; }
-    #task-list li, #positions li { padding: .5rem 0; border-top: 1px solid #dfe6de; }
-    #task-list button { width: 100%; text-align: left; }
-    #positions li { display: flex; gap: .55rem; }
-    #task-detail, #task-index { margin: 1rem 0 1.5rem; }
-    #task-title, #voice-title { margin-top: 1rem; }
-    #barcode-video { width: 100%; max-height: 16rem; background: #172d27; }
-    #barcode-files { width: 100%; margin-bottom: .65rem; }
-    #scan-error, #scan-status { color: #803628; }
-    #scan-choice button { display: block; margin: .35rem 0; }
-    #confirm-task { margin-top: .5rem; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font-family: var(--font-body); font-size: 16px; line-height: 1.5;
+      color: var(--text); background: var(--bg);
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    }
+    h1, h2, h3 { font-family: var(--font-heading); font-weight: 600; line-height: 1.2; margin: 0; color: var(--text); }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    button:disabled { cursor: not-allowed; }
+    :focus-visible { outline: 3px solid var(--secondary); outline-offset: 2px; border-radius: var(--radius-sm); }
+    [hidden] { display: none !important; }
+    .svg-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .icon--sm { width: 16px; height: 16px; }
+
+    /* ---- App shell ---- */
+    .app { display: flex; flex-direction: column; min-height: 100dvh; max-width: var(--content-max); margin: 0 auto; background: var(--bg); box-shadow: var(--shadow-lg); }
+    .main { flex: 1; padding: var(--space-md) var(--space-md) calc(var(--bottomnav-h) + var(--space-lg)); }
+
+    /* ---- Top bar ---- */
+    .topbar {
+      position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between;
+      gap: var(--space-sm); min-height: var(--topbar-h); padding: var(--space-sm) var(--space-md);
+      padding-top: calc(var(--space-sm) + env(safe-area-inset-top)); background: var(--primary); color: var(--on-primary);
+    }
+    .topbar__brand { display: flex; align-items: center; gap: var(--space-sm); min-width: 0; }
+    .topbar__logo { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,0.12); color: #fff; flex: none; }
+    .topbar__logo .icon { width: 22px; height: 22px; }
+    .topbar__titles { min-width: 0; }
+    .topbar__title { font-family: var(--font-heading); font-weight: 700; font-size: 1.05rem; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar__subtitle { font-size: 0.75rem; opacity: 0.78; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar__actions { display: flex; align-items: center; gap: var(--space-sm); flex: none; }
+    .presence { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 500; opacity: 0.9; white-space: nowrap; }
+    .presence__dot { width: 8px; height: 8px; border-radius: 50%; background: #34D399; box-shadow: 0 0 0 3px rgba(52,211,153,0.25); }
+    .icon-btn { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 10px; color: inherit; background: transparent; transition: background var(--dur) var(--ease), transform var(--dur) var(--ease); }
+    .icon-btn:hover { background: rgba(15,23,42,0.06); }
+    .icon-btn:active { transform: scale(0.96); }
+    .icon-btn--bordered { border: 1px solid var(--border); color: var(--text); background: var(--surface); }
+    .icon-btn--bordered:hover { background: var(--muted); }
+    .topbar .icon-btn { color: #fff; }
+    .topbar .icon-btn:hover { background: rgba(255,255,255,0.14); }
+
+    /* ---- Screen head ---- */
+    .screen { animation: screen-in 240ms var(--ease); }
+    @keyframes screen-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .screen__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-md); margin-bottom: var(--space-md); }
+    .screen__title { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.01em; }
+    .screen__subtitle { margin: 2px 0 0; font-size: 0.85rem; color: var(--text-muted); }
+
+    /* ---- Buttons ---- */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-sm); min-height: 44px; padding: 10px var(--space-lg); border-radius: var(--radius-sm); font-size: 0.95rem; font-weight: 600; transition: all var(--dur) var(--ease); white-space: nowrap; }
+    .btn .icon { width: 18px; height: 18px; }
+    .btn--primary { background: var(--accent); color: var(--on-accent); box-shadow: var(--shadow-sm); }
+    .btn--primary:hover { background: var(--accent-strong); box-shadow: var(--shadow-md); }
+    .btn--primary:active { transform: translateY(1px); }
+    .btn--primary:disabled { background: var(--muted); color: var(--text-faint); box-shadow: none; }
+    .btn--secondary { background: var(--surface); color: var(--primary); border: 1.5px solid var(--primary); }
+    .btn--secondary:hover { background: var(--muted); }
+    .btn--block { width: 100%; }
+    .btn--xl { min-height: 52px; font-size: 1rem; border-radius: var(--radius-md); }
+
+    /* ---- Inputs ---- */
+    .input { width: 100%; min-height: 44px; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font-family: inherit; font-size: 1rem; transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+    .input::placeholder { color: var(--text-faint); }
+    .input:focus { border-color: var(--secondary); outline: none; box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+
+    /* ---- Task list ---- */
+    .task-list { display: flex; flex-direction: column; gap: var(--space-sm); }
+    .task-card { display: flex; align-items: center; gap: var(--space-md); width: 100%; text-align: left; padding: var(--space-md); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); transition: box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease), transform var(--dur) var(--ease); }
+    .task-card:hover { box-shadow: var(--shadow-md); border-color: var(--text-faint); transform: translateY(-1px); }
+    .task-card:active { transform: translateY(0); }
+    .task-card__icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; flex: none; }
+    .task-card__icon .icon { width: 24px; height: 24px; }
+    .task-card__body { flex: 1; min-width: 0; }
+    .task-card__title { font-family: var(--font-heading); font-weight: 600; font-size: 1rem; color: var(--text); }
+    .task-card__meta { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-top: 2px; font-size: 0.8rem; color: var(--text-muted); }
+    .task-card__route { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+    .task-card__route .icon { width: 14px; height: 14px; }
+    .task-card__route strong { color: var(--text); font-weight: 600; }
+    .task-card__chevron { color: var(--text-faint); flex: none; }
+    .op--placement .task-card__icon { background: var(--info-soft); color: var(--secondary); }
+    .op--move .task-card__icon { background: var(--violet-soft); color: var(--violet); }
+    .op--pick .task-card__icon { background: var(--success-soft); color: var(--accent); }
+
+    /* ---- Empty state ---- */
+    .empty-state { display: flex; flex-direction: column; align-items: center; text-align: center; padding: var(--space-xl) var(--space-md); gap: var(--space-sm); }
+    .empty-state__icon { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--muted); color: var(--text-faint); }
+    .empty-state__icon .icon { width: 32px; height: 32px; }
+    .empty-state__title { font-size: 1.1rem; }
+    .empty-state__text { margin: 0 0 var(--space-sm); color: var(--text-muted); font-size: 0.9rem; max-width: 320px; }
+
+    /* ---- Task detail ---- */
+    .task-detail__top { display: flex; align-items: flex-start; gap: var(--space-md); margin-bottom: var(--space-md); }
+    .task-detail__title { min-width: 0; }
+    .task-detail__title .screen__title { font-size: 1.3rem; }
+    .op-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--radius-pill); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 6px; }
+    .op-badge--placement { background: var(--info-soft); color: var(--secondary); }
+    .op-badge--move { background: var(--violet-soft); color: var(--violet); }
+    .op-badge--pick { background: var(--success-soft); color: var(--accent-strong); }
+
+    .progress { display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md); }
+    .progress__bar { flex: 1; height: 8px; border-radius: var(--radius-pill); background: var(--muted); overflow: hidden; }
+    .progress__bar span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--accent); transition: width 300ms var(--ease); }
+    .progress__label { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
+
+    .position-list { display: flex; flex-direction: column; gap: var(--space-sm); margin-bottom: var(--space-lg); }
+    .position-card { padding: var(--space-md); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); transition: border-color var(--dur) var(--ease); }
+    .position-card.is-verified { border-color: var(--success-border); background: linear-gradient(0deg, var(--success-soft), var(--success-soft)); }
+    .position-card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-sm); }
+    .position-card__sku { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; color: var(--text-faint); text-transform: uppercase; }
+    .position-card__name { font-family: var(--font-heading); font-weight: 600; font-size: 1.05rem; margin-top: 2px; }
+    .position-card__state { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; flex: none; background: var(--muted); color: var(--text-faint); }
+    .position-card.is-verified .position-card__state { background: var(--accent); color: #fff; }
+    .position-card__route { display: flex; align-items: center; gap: 6px; margin-top: var(--space-sm); padding: 8px 10px; background: var(--muted); border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; color: var(--text); }
+    .position-card__route .icon { width: 16px; height: 16px; color: var(--text-muted); }
+    .position-card__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-top: var(--space-sm); }
+    .position-card__qty { font-size: 0.85rem; color: var(--text-muted); }
+    .position-card__qty strong { font-family: var(--font-heading); font-size: 1.15rem; color: var(--text); }
+    .scan-count { font-size: 0.8rem; color: var(--text-muted); display: inline-flex; align-items: center; gap: 5px; }
+    .scan-count .icon { width: 15px; height: 15px; }
+    .position-card.is-verified .scan-count { color: var(--accent-strong); }
+
+    /* ---- Scan block ---- */
+    .scan-block { padding: var(--space-md); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); margin-bottom: var(--space-lg); }
+    .scan-block__title { font-size: 0.95rem; font-weight: 700; margin-bottom: var(--space-sm); }
+    .scan-button { display: flex; align-items: center; gap: var(--space-md); width: 100%; padding: var(--space-md); background: var(--primary); color: var(--on-primary); border-radius: var(--radius-md); text-align: left; transition: background var(--dur) var(--ease), transform var(--dur) var(--ease); }
+    .scan-button:hover { background: var(--primary-strong); }
+    .scan-button:active { transform: scale(0.99); }
+    .scan-button__frame { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: rgba(255,255,255,0.14); flex: none; }
+    .scan-button__frame .icon { width: 26px; height: 26px; }
+    .scan-button__text { display: flex; flex-direction: column; }
+    .scan-button__text strong { font-size: 0.95rem; }
+    .scan-button__text small { font-size: 0.78rem; opacity: 0.78; }
+
+    .scanner-viewport { position: relative; height: 220px; margin: var(--space-md) 0; background: #0F172A; border-radius: var(--radius-md); overflow: hidden; }
+    .scanner-viewport video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #0F172A; }
+    .scanner-viewport__placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-sm); color: rgba(255,255,255,0.7); text-align: center; padding: var(--space-md); }
+    .scanner-viewport__placeholder .icon { width: 34px; height: 34px; opacity: 0.8; }
+    .scanner-viewport__placeholder p { margin: 0; font-size: 0.85rem; }
+    .scanner-viewport__corner { position: absolute; width: 28px; height: 28px; border: 3px solid #34D399; z-index: 2; pointer-events: none; }
+    .scanner-viewport__corner--tl { top: 14px; left: 14px; border-right: none; border-bottom: none; border-top-left-radius: 8px; }
+    .scanner-viewport__corner--tr { top: 14px; right: 14px; border-left: none; border-bottom: none; border-top-right-radius: 8px; }
+    .scanner-viewport__corner--bl { bottom: 14px; left: 14px; border-right: none; border-top: none; border-bottom-left-radius: 8px; }
+    .scanner-viewport__corner--br { bottom: 14px; right: 14px; border-left: none; border-top: none; border-bottom-right-radius: 8px; }
+
+    .scan-controls { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+    .scan-controls .btn { min-height: 40px; padding: 8px 14px; font-size: 0.85rem; }
+    .file-label { display: inline-flex; align-items: center; gap: var(--space-sm); min-height: 40px; padding: 8px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all var(--dur) var(--ease); }
+    .file-label:hover { background: var(--muted); }
+    .file-label .icon { width: 18px; height: 18px; }
+    .file-label input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip: rect(0 0 0 0); }
+
+    .scan-manual { display: block; margin-top: var(--space-md); }
+    .scan-manual__label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px; }
+    .scan-manual__row { display: flex; gap: var(--space-sm); }
+    .scan-manual__input { flex: 1; min-width: 0; }
+
+    .scan-status { min-height: 22px; margin: var(--space-sm) 0 0; font-size: 0.9rem; font-weight: 600; color: var(--text-muted); }
+    .scan-status:empty { display: none; }
+
+    .scan-choices { margin-top: var(--space-md); display: flex; flex-direction: column; gap: var(--space-sm); }
+    .scan-choices__label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); }
+    .scan-choices button { display: flex; align-items: center; gap: var(--space-sm); width: 100%; text-align: left; padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 500; transition: all var(--dur) var(--ease); }
+    .scan-choices button:hover { border-color: var(--primary); color: var(--primary); }
+
+    .scan-feedback { min-height: 22px; margin: var(--space-sm) 0 0; font-size: 0.9rem; font-weight: 600; }
+    .scan-feedback:empty { display: none; }
+    .scan-feedback.is-error { color: var(--destructive); }
+    .scan-feedback.is-success { color: var(--accent-strong); }
+
+    /* ---- Voice ---- */
+    .voice-hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding: var(--space-lg) 0; gap: var(--space-sm); }
+    .mic-button { display: grid; place-items: center; width: 88px; height: 88px; border-radius: 50%; background: var(--primary); color: #fff; box-shadow: 0 0 0 0 rgba(30,58,95,0.4); transition: background var(--dur) var(--ease), transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+    .mic-button .icon { width: 36px; height: 36px; }
+    .mic-button:hover { background: var(--primary-strong); }
+    .mic-button:active { transform: scale(0.96); }
+    .mic-button.is-listening { background: var(--destructive); animation: pulse 1.6s var(--ease) infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(220,38,38,0.4); } 70% { box-shadow: 0 0 0 18px rgba(220,38,38,0); } 100% { box-shadow: 0 0 0 0 rgba(220,38,38,0); } }
+    .voice-hero__hint { margin: 0; font-size: 0.9rem; color: var(--text-muted); }
+    .voice-hero__status { margin: 0; min-height: 20px; font-size: 0.9rem; font-weight: 600; color: var(--text-muted); }
+
+    .lookup { margin-bottom: var(--space-md); }
+    .lookup__label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+    .lookup__row { display: flex; gap: var(--space-sm); }
+    .lookup__row .input { flex: 1; min-width: 0; }
+
+    /* ---- Result card ---- */
+    .result-card { margin-top: var(--space-md); padding: var(--space-md); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
+    .result-card__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-sm); }
+    .result-card__title { font-size: 1.1rem; font-weight: 700; }
+    .stock-list { list-style: none; margin: 0; padding: 0; }
+    .stock-list li { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-sm); padding: 12px 0; border-top: 1px solid var(--border); }
+    .stock-list li:first-child { border-top: none; }
+    .stock-list__name { display: flex; flex-direction: column; min-width: 0; }
+    .stock-list__name small { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; letter-spacing: 0.03em; }
+    .stock-list__qty { font-family: var(--font-heading); font-weight: 700; font-size: 1.05rem; white-space: nowrap; }
+    .stock-list__qty small { font-weight: 500; color: var(--text-muted); }
+    .stock-list__sub { padding-left: var(--space-lg); border-top: none !important; }
+    .stock-list__sub .stock-list__name { font-size: 0.85rem; color: var(--text-muted); }
+    .stock-list__sub .stock-list__qty { font-size: 0.9rem; }
+
+    /* ---- Bottom nav ---- */
+    .bottomnav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); z-index: 30; width: 100%; max-width: var(--content-max); display: flex; background: var(--surface); border-top: 1px solid var(--border); padding: 6px var(--space-sm) calc(6px + env(safe-area-inset-bottom)); box-shadow: 0 -2px 12px rgba(15,23,42,0.06); }
+    .bottomnav__item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 48px; border-radius: var(--radius-md); color: var(--text-faint); font-size: 0.7rem; font-weight: 600; transition: color var(--dur) var(--ease), background var(--dur) var(--ease); }
+    .bottomnav__item .icon { width: 22px; height: 22px; }
+    .bottomnav__item:hover { background: var(--muted); }
+    .bottomnav__item.is-active { color: var(--primary); }
+
+    /* ---- Toast ---- */
+    .toast { position: fixed; left: 50%; bottom: calc(var(--bottomnav-h) + var(--space-lg) + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(8px); z-index: 50; display: flex; align-items: center; gap: var(--space-sm); max-width: min(440px, calc(100vw - 32px)); padding: 12px 16px; background: var(--primary-strong); color: #fff; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); opacity: 0; transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease); pointer-events: none; }
+    .toast.is-visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast__icon { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); flex: none; }
+    .toast__icon .icon { width: 14px; height: 14px; }
+    .toast__text { font-size: 0.9rem; font-weight: 600; }
+
+    @media (min-width: 640px) { body { padding: var(--space-xl) 0; background: #E8EDF2; } .app { border-radius: 20px; overflow: hidden; min-height: calc(100dvh - 64px); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; } .screen { animation: none; } }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Рабочее место кладовщика</h1>
-    <section id="task-index" aria-labelledby="task-list-title">
-      <h2 id="task-list-title">Задания</h2>
-      <button id="refresh-tasks" type="button">Обновить список</button>
-      <p id="task-notice" role="status"></p>
-      <ul id="task-list"></ul>
-    </section>
-    <section id="task-detail" aria-labelledby="task-title" hidden>
-      <button id="back-to-tasks" type="button">К заданиям</button>
-      <h2 id="task-title" tabindex="-1"></h2>
-      <ul id="positions"></ul>
-      <p id="task-progress" role="status"></p>
-      <button id="next-position" type="button" hidden>Озвучить следующую позицию</button>
-      <div id="scan-choice"></div>
-      <video id="barcode-video" autoplay muted playsinline hidden></video>
-      <p id="scan-error" role="alert"></p>
-      <p id="scan-status" role="status"></p>
-      <label for="barcode-files">Изображение этикетки</label>
-      <input id="barcode-files" type="file" accept="image/*">
-      <div class="entry">
-        <button id="start-camera" type="button">Включить камеру</button>
-        <button id="stop-camera" type="button" hidden>Остановить камеру</button>
-        <button id="confirm-task" type="button" disabled>Подтвердить задание</button>
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true">
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" x2="12" y1="19" y2="22"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-place" viewBox="0 0 24 24"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M5 21h14"/></symbol>
+    <symbol id="i-move" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol>
+    <symbol id="i-pick" viewBox="0 0 24 24"><path d="m18 9-6-6-6 6"/><path d="M12 3v14"/><path d="M5 21h14"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></symbol>
+    <symbol id="i-warehouse" viewBox="0 0 24 24"><path d="M2 20V8.4a2 2 0 0 1 1.2-1.84l8-3.2a2 2 0 0 1 1.6 0l8 3.2A2 2 0 0 1 22 8.4V20"/><path d="M2 20h20"/><path d="M5 20v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/><path d="M13 20v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></symbol>
+  </svg>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar__brand">
+        <span class="topbar__logo"><svg class="icon" aria-hidden="true"><use href="#i-warehouse"/></svg></span>
+        <div class="topbar__titles">
+          <div class="topbar__title">Склад WMS</div>
+          <div class="topbar__subtitle">Рабочее место кладовщика</div>
+        </div>
       </div>
-    </section>
-    <h2 id="voice-title">Голосовой помощник</h2>
-    <p>Скажите «Остатки в ячейке А-1-1», назовите товар или скажите «Следующая позиция».</p>
-    <button id="voice" type="button">Спросить голосом</button>
-    <form id="lookup">
-      <label for="address">Или введите адрес ячейки, название или артикул товара</label>
-      <div class="entry">
-        <input id="address" placeholder="A-1-1 или кухонные губки" autocomplete="off" maxlength="200">
-        <button type="submit">Найти</button>
+      <div class="topbar__actions">
+        <span class="presence" aria-hidden="true"><span class="presence__dot"></span>Онлайн</span>
       </div>
-    </form>
-    <p id="status" role="status"></p>
-    <section id="result" aria-labelledby="cell" hidden>
-      <h2 id="cell"></h2>
-      <ul id="items"></ul>
-      <p id="empty" hidden>Ячейка пуста.</p>
-      <button id="replay" type="button">Повторить ответ</button>
-    </section>
-  </main>
+    </header>
+
+    <main class="main">
+      <!-- Задания: список -->
+      <section class="screen" id="task-index" aria-labelledby="tasks-heading">
+        <div class="screen__head">
+          <div>
+            <h1 class="screen__title" id="tasks-heading">Открытые задания</h1>
+            <p class="screen__subtitle" id="tasks-count">Загружаю задания…</p>
+          </div>
+          <button class="icon-btn icon-btn--bordered" type="button" id="refresh-tasks" aria-label="Обновить список заданий" title="Обновить">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+          </button>
+        </div>
+        <p class="scan-feedback" id="task-notice" role="status" aria-live="polite"></p>
+        <div class="task-list" id="task-list"></div>
+        <div class="empty-state" id="tasks-empty" hidden>
+          <span class="empty-state__icon"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg></span>
+          <h2 class="empty-state__title">Открытых заданий нет</h2>
+          <p class="empty-state__text">Оператор ещё не назначил вам задания. Нажмите «Обновить», чтобы проверить снова.</p>
+          <button class="btn btn--secondary" type="button" id="refresh-tasks-empty">Обновить список</button>
+        </div>
+      </section>
+
+      <!-- Задания: карточка -->
+      <section class="screen" id="task-detail" hidden aria-labelledby="task-heading">
+        <div class="task-detail__top">
+          <button class="icon-btn icon-btn--bordered" type="button" id="back-to-tasks" aria-label="Назад к списку заданий">
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+          </button>
+          <div class="task-detail__title">
+            <span class="op-badge" id="task-op-badge">
+              <svg class="icon icon--sm" aria-hidden="true"><use id="task-op-icon" href="#i-place"/></svg>
+              <span id="task-op-label">Размещение</span>
+            </span>
+            <h1 class="screen__title" id="task-heading" tabindex="-1">Задание</h1>
+          </div>
+        </div>
+
+        <div class="progress" aria-hidden="true">
+          <div class="progress__bar"><span id="task-progress-fill" style="width:0%"></span></div>
+          <span class="progress__label" id="task-progress-label">Сверено 0 из 0</span>
+        </div>
+
+        <div class="position-list" id="position-list"></div>
+
+        <div class="scan-block">
+          <h2 class="scan-block__title">Сканирование</h2>
+          <button class="scan-button" type="button" id="scan-open">
+            <span class="scan-button__frame" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg></span>
+            <span class="scan-button__text">
+              <strong>Сканировать штрихкод</strong>
+              <small>Камера или фото этикетки EAN-13</small>
+            </span>
+          </button>
+
+          <div id="scanner-shell" hidden>
+            <div class="scanner-viewport">
+              <video id="barcode-video" autoplay muted playsinline hidden></video>
+              <div class="scanner-viewport__placeholder">
+                <svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg>
+                <p>Наведите камеру на этикетку EAN-13</p>
+              </div>
+              <span class="scanner-viewport__corner scanner-viewport__corner--tl"></span>
+              <span class="scanner-viewport__corner scanner-viewport__corner--tr"></span>
+              <span class="scanner-viewport__corner scanner-viewport__corner--bl"></span>
+              <span class="scanner-viewport__corner scanner-viewport__corner--br"></span>
+            </div>
+            <div class="scan-controls">
+              <button class="btn btn--secondary" type="button" id="start-camera">Включить камеру</button>
+              <button class="btn btn--secondary" type="button" id="stop-camera" hidden>Остановить камеру</button>
+              <label class="file-label" for="barcode-files">
+                <svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>
+                Изображение этикетки
+              </label>
+              <input id="barcode-files" type="file" accept="image/*">
+            </div>
+            <p class="scan-status" id="scan-status" role="status" aria-live="polite"></p>
+
+            <div class="scan-manual">
+              <span class="scan-manual__label" for="task-code-input">Или введите код EAN-13 вручную</span>
+              <span class="scan-manual__row">
+                <input class="input scan-manual__input" id="task-code-input" type="text" inputmode="numeric" autocomplete="off" maxlength="13" placeholder="2000000000013">
+                <button class="btn btn--primary" type="button" id="task-code-submit">Проверить</button>
+              </span>
+            </div>
+
+            <div class="scan-choices" id="scan-choices"></div>
+          </div>
+
+          <p class="scan-feedback" id="scan-feedback" role="alert" aria-live="assertive"></p>
+        </div>
+
+        <button class="btn btn--primary btn--block btn--xl" type="button" id="confirm-task" disabled>
+          <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+          Подтвердить задание
+        </button>
+      </section>
+
+      <!-- Голосовой помощник -->
+      <section class="screen" id="voice-panel" hidden aria-labelledby="voice-heading">
+        <div class="screen__head">
+          <div>
+            <h1 class="screen__title" id="voice-heading">Голосовой помощник</h1>
+            <p class="screen__subtitle">Спросите, что лежит в ячейке</p>
+          </div>
+        </div>
+
+        <div class="voice-hero">
+          <button class="mic-button" type="button" id="voice-button" aria-label="Спросить голосом">
+            <svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg>
+          </button>
+          <p class="voice-hero__hint">Скажите «Остатки в ячейке А-1-1»</p>
+          <p class="voice-hero__status" id="voice-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <form class="lookup" id="voice-form">
+          <label class="lookup__label" for="voice-input">Или введите адрес, название или артикул</label>
+          <div class="lookup__row">
+            <input class="input" id="voice-input" type="text" autocomplete="off" maxlength="200" placeholder="A-1-1 или Вода питьевая">
+            <button class="btn btn--primary" type="submit">Найти</button>
+          </div>
+        </form>
+
+        <div class="result-card" id="voice-result" hidden>
+          <div class="result-card__head">
+            <h2 class="result-card__title" id="voice-result-title"></h2>
+            <button class="icon-btn icon-btn--bordered" type="button" id="voice-replay" aria-label="Повторить ответ голосом" title="Повторить">
+              <svg class="icon" aria-hidden="true"><use href="#i-speaker"/></svg>
+            </button>
+          </div>
+          <ul class="stock-list" id="voice-result-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottomnav" aria-label="Основные разделы">
+      <button class="bottomnav__item is-active" type="button" data-nav="tasks">
+        <svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg>
+        <span>Задания</span>
+      </button>
+      <button class="bottomnav__item" type="button" data-nav="voice">
+        <svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg>
+        <span>Голос</span>
+      </button>
+    </nav>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+      <span class="toast__icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+      <span class="toast__text" id="toast-text"></span>
+    </div>
+  </div>
+
   <script>
+  // ZXing-библиотека подставляется сервером 1С вместо маркера.
+  (function (globalThis) {
+      /* WMS_ZXING */
+  }).call(window, window);
+  </script>
+  <script>
+  /* WMS_SCANNER */
+
+  (function () {
     "use strict";
+    const byId = (id) => document.getElementById(id);
 
-    const voice = document.getElementById("voice");
-    const queryField = document.getElementById("address");
-    const status = document.getElementById("status");
-    const result = document.getElementById("result");
-    const replay = document.getElementById("replay");
-    const itemsList = document.getElementById("items");
-    const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    const canSpeak = Boolean(window.speechSynthesis && window.SpeechSynthesisUtterance);
-    const serviceRoot = new URL(location.pathname.replace(/app\/?$/, ""), location.origin);
+    /* ---------- Общие утилиты ---------- */
     const numberFormat = new Intl.NumberFormat("ru-RU");
-    const unitForms = { one: "единица", few: "единицы", many: "единиц", other: "единицы" };
     const pluralRules = new Intl.PluralRules("ru-RU");
-    let request;
-    let spokenAnswer = "";
-    let speakTaskPosition;
+    const unitForms = { one: "единица", few: "единицы", many: "единиц", other: "единицы" };
+    const canSpeak = Boolean(window.speechSynthesis && window.SpeechSynthesisUtterance);
+    const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const serviceRoot = new URL(location.pathname.replace(/app\/?$/, ""), location.origin);
 
+    function svgIcon(name, cls = "") {
+      return `<svg class="icon ${cls}" aria-hidden="true"><use href="#${name}"/></svg>`;
+    }
+    function plural(n, one, few, many) {
+      const m10 = n % 10, m100 = n % 100;
+      if (m10 === 1 && m100 !== 11) return one;
+      if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+      return many;
+    }
     function speakText(text) {
       if (!canSpeak || !text) return;
       const utterance = new SpeechSynthesisUtterance(text);
@@ -110,17 +476,56 @@
       window.speechSynthesis.cancel();
       window.speechSynthesis.speak(utterance);
     }
-
-    function speakAnswer() {
-      speakText(spokenAnswer);
+    function spokenQuantity(q) {
+      return `${numberFormat.format(q)} ${unitForms[pluralRules.select(q)]}`;
+    }
+    function spokenAddress(address) {
+      const [zone, ...positions] = address.split("-");
+      return [{ A: "А", B: "Бэ" }[zone] ?? zone, ...positions].join(", ");
     }
 
+    /* ---------- Навигация ---------- */
+    const screens = { tasks: byId("task-index"), detail: byId("task-detail"), voice: byId("voice-panel") };
+    let currentScreen = "tasks";
+    function showScreen(name) {
+      currentScreen = name;
+      Object.entries(screens).forEach(([key, el]) => { el.hidden = key !== name; });
+      document.querySelectorAll(".bottomnav__item").forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.nav === (name === "voice" ? "voice" : "tasks"));
+      });
+      window.scrollTo(0, 0);
+    }
+    document.querySelectorAll(".bottomnav__item").forEach((btn) => {
+      btn.addEventListener("click", () => showScreen(btn.dataset.nav === "voice" ? "voice" : "tasks"));
+    });
+
+    /* ---------- Toast ---------- */
+    let toastTimer;
+    function showToast(text) {
+      const toast = byId("toast");
+      byId("toast-text").textContent = text;
+      toast.hidden = false;
+      requestAnimationFrame(() => toast.classList.add("is-visible"));
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("is-visible");
+        setTimeout(() => { toast.hidden = true; }, 200);
+      }, 2600);
+    }
+
+    /* ---------- Голосовой помощник ---------- */
+    let request;
+    let spokenAnswer = "";
+    let speakTaskPosition;
+
+    function speakAnswer() { speakText(spokenAnswer); }
+
     function resetResult(message) {
-      request?.abort();
+      if (request) request.abort();
       spokenAnswer = "";
       if (canSpeak) window.speechSynthesis.cancel();
-      result.hidden = true;
-      status.textContent = message;
+      byId("voice-result").hidden = true;
+      byId("voice-status").textContent = message;
     }
 
     async function lookup(phrases, manual = false) {
@@ -139,9 +544,8 @@
         if (controller.signal.aborted) return;
         const stock = await response.json();
         if (controller.signal.aborted) return;
-        if (stock.address) queryField.value = stock.address;
         if (stock.error) {
-          status.textContent = stock.error;
+          byId("voice-status").textContent = stock.error;
         } else if (!response.ok) {
           throw new Error("Запрос завершился ошибкой");
         } else if (stock.products) {
@@ -151,101 +555,99 @@
         }
       } catch (error) {
         if (!controller.signal.aborted) {
-          status.textContent = "Не удалось получить остатки из 1С. Проверьте подключение и повторите запрос.";
+          byId("voice-status").textContent = "Не удалось получить остатки из 1С. Проверьте подключение и повторите запрос.";
         }
       } finally {
         if (request === controller) request = undefined;
       }
     }
 
+    function addStockLine(label, quantity, prefix = "", className = "") {
+      const item = document.createElement("li");
+      if (className) item.className = className;
+      const name = document.createElement("span");
+      name.className = "stock-list__name";
+      name.textContent = label;
+      const amount = document.createElement("span");
+      amount.className = "stock-list__qty";
+      amount.innerHTML = `${prefix}${numberFormat.format(quantity)} <small>ед.</small>`;
+      item.append(name, amount);
+      byId("voice-result-list").append(item);
+    }
+
     function showCell({ address, items }) {
-      itemsList.replaceChildren();
+      const list = byId("voice-result-list");
+      list.replaceChildren();
       const spokenItems = items.map(({ name, quantity }) => {
         addStockLine(name, quantity);
         return `${name}, ${spokenQuantity(quantity)}`;
       });
       const cell = `Ячейка ${spokenAddress(address)}`;
-      showResult(`Ячейка ${address}`, spokenItems.length ? `${cell}. ${spokenItems.join(". ")}.` : `${cell} пуста.`,
-        items.length === 0);
+      showResult(`Ячейка ${address}`, spokenItems.length
+        ? `${cell}. ${spokenItems.join(". ")}.`
+        : `${cell} пуста.`);
     }
 
     function showProducts(products) {
-      itemsList.replaceChildren();
+      const list = byId("voice-result-list");
+      list.replaceChildren();
       const answers = [];
       for (const { name, sku, quantity, cells } of products) {
-        addStockLine(`${name} (${sku})`, quantity, "Всего ");
+        addStockLine(name, quantity, "Всего ", "");
+        const firstLine = list.lastElementChild;
+        const small = document.createElement("small");
+        small.textContent = sku;
+        firstLine.querySelector(".stock-list__name").prepend(small);
         answers.push(`${name}, артикул ${sku}, всего ${spokenQuantity(quantity)}`);
         if (!cells.length) answers.push("Товара нет в ячейках");
         for (const cell of cells) {
-          addStockLine(cell.address, cell.quantity, "", "product-cell");
+          addStockLine(`Ячейка ${cell.address}`, cell.quantity, "", "stock-list__sub");
           answers.push(`Ячейка ${spokenAddress(cell.address)}, ${spokenQuantity(cell.quantity)}`);
         }
       }
       showResult("Остатки товара", `${answers.join(". ")}.`);
     }
 
-    function addStockLine(label, quantity, prefix = "", className = "") {
-      const item = document.createElement("li");
-      item.className = className;
-      const name = document.createElement("span");
-      name.textContent = label;
-      const amount = document.createElement("strong");
-      amount.textContent = `${prefix}${numberFormat.format(quantity)} ед.`;
-      item.append(name, amount);
-      itemsList.append(item);
-    }
-
-    function spokenAddress(address) {
-      const [zone, ...positions] = address.split("-");
-      return [{ A: "А", B: "Бэ" }[zone] ?? zone, ...positions].join(", ");
-    }
-
-    function spokenQuantity(quantity) {
-      return `${numberFormat.format(quantity)} ${unitForms[pluralRules.select(quantity)]}`;
-    }
-
-    function showResult(title, speech, emptyCell = false) {
-      document.getElementById("cell").textContent = title;
-      document.getElementById("empty").hidden = !emptyCell;
+    function showResult(title, speech) {
+      byId("voice-result-title").textContent = title;
       spokenAnswer = speech;
-      replay.hidden = !canSpeak;
-      status.textContent = canSpeak ? "" : "На этом устройстве озвучивание недоступно.";
-      result.hidden = false;
+      byId("voice-replay").hidden = !canSpeak;
+      byId("voice-status").textContent = canSpeak ? "" : "На этом устройстве озвучивание недоступно.";
+      byId("voice-result").hidden = false;
       speakAnswer();
     }
 
-    document.getElementById("lookup").addEventListener("submit", event => {
+    byId("voice-form").addEventListener("submit", (event) => {
       event.preventDefault();
-      const query = queryField.value.trim();
-      if (!query) {
-        resetResult("Введите адрес ячейки, название или артикул товара.");
-        return;
-      }
+      const input = byId("voice-input");
+      const query = input.value.trim();
+      if (!query) { resetResult("Введите адрес ячейки, название или артикул товара."); return; }
       lookup([query], true);
     });
-    replay.addEventListener("click", speakAnswer);
+    byId("voice-replay").addEventListener("click", speakAnswer);
 
+    const voiceButton = byId("voice-button");
     if (!Recognition || !window.isSecureContext) {
-      voice.disabled = true;
-      status.textContent = window.isSecureContext
+      voiceButton.disabled = true;
+      byId("voice-status").textContent = window.isSecureContext
         ? "Этот браузер не поддерживает распознавание речи. Введите запрос вручную."
         : "Для микрофона откройте WMS по HTTPS. Сейчас можно ввести запрос вручную.";
     } else {
       const recognition = new Recognition();
       recognition.lang = "ru-RU";
       recognition.maxAlternatives = 3;
-      recognition.onresult = event => {
+      recognition.onresult = (event) => {
         const alternatives = Array.from(event.results[event.resultIndex]);
-        if (speakTaskPosition && alternatives.some(item =>
+        if (speakTaskPosition && alternatives.some((item) =>
           /^следующая позиция[.!?]?$/i.test(item.transcript.trim()))) {
           resetResult("");
           speakTaskPosition();
           return;
         }
-        lookup(alternatives.map(item => item.transcript));
+        lookup(alternatives.map((item) => item.transcript));
       };
       recognition.onnomatch = () => resetResult("Адрес не распознан. Повторите фразу.");
-      recognition.onerror = event => {
+      recognition.onerror = (event) => {
         const errors = {
           "not-allowed": "Разрешите доступ к микрофону в браузере.",
           "service-not-allowed": "Браузер заблокировал службу распознавания речи.",
@@ -256,54 +658,60 @@
         resetResult(errors[event.error] || "Речь не распознана. Повторите фразу или введите запрос.");
       };
       recognition.onend = () => {
-        voice.disabled = false;
-        if (status.textContent === "Слушаю…") status.textContent = "Речь не распознана. Повторите фразу.";
+        voiceButton.classList.remove("is-listening");
+        if (byId("voice-status").textContent === "Слушаю…") byId("voice-status").textContent = "Речь не распознана. Повторите фразу.";
       };
-      voice.addEventListener("click", () => {
+      voiceButton.addEventListener("click", () => {
         resetResult("Слушаю…");
-        voice.disabled = true;
-        try {
-          recognition.start();
-        } catch {
-          voice.disabled = false;
-          status.textContent = "Не удалось включить микрофон. Повторите попытку.";
-        }
+        voiceButton.classList.add("is-listening");
+        try { recognition.start(); }
+        catch { voiceButton.classList.remove("is-listening"); byId("voice-status").textContent = "Не удалось включить микрофон. Повторите попытку."; }
       });
     }
-  </script>
-  <script>
-    // ZXing also runs in 1C HTML engines without a globalThis binding.
-    (function (globalThis) {
-      /* WMS_ZXING */
-    }).call(window, window);
-  </script>
-  <script>
-    /* WMS_SCANNER */
 
-    function setupTaskBoard(document, window, serviceRoot) {
-      const byId = id => document.getElementById(id);
+    /* ---------- Задания ---------- */
+    const OP_META = {
+      "Размещение": { icon: "i-place", badge: "op-badge--placement", taskCls: "op--placement" },
+      "Перемещение": { icon: "i-move", badge: "op-badge--move", taskCls: "op--move" },
+      "Отбор": { icon: "i-pick", badge: "op-badge--pick", taskCls: "op--pick" },
+    };
+
+    function setupTaskBoard() {
       const taskIndex = byId("task-index");
       const list = byId("task-list");
       const listNotice = byId("task-notice");
       const refresh = byId("refresh-tasks");
+      const refreshEmpty = byId("refresh-tasks-empty");
+      const tasksCount = byId("tasks-count");
+      const tasksEmpty = byId("tasks-empty");
+
       const detail = byId("task-detail");
-      const heading = byId("task-title");
-      const positions = byId("positions");
-      const progress = byId("task-progress");
-      const error = byId("scan-error");
-      const choices = byId("scan-choice");
+      const heading = byId("task-heading");
+      const opBadge = byId("task-op-badge");
+      const opIcon = byId("task-op-icon");
+      const opLabel = byId("task-op-label");
+      const positions = byId("position-list");
+      const progressFill = byId("task-progress-fill");
+      const progressLabel = byId("task-progress-label");
+      const scanFeedback = byId("scan-feedback");
       const back = byId("back-to-tasks");
       const confirm = byId("confirm-task");
-      const next = byId("next-position");
-      const files = byId("barcode-files");
+
+      const scanOpen = byId("scan-open");
+      const scannerShell = byId("scanner-shell");
+      const scanChoices = byId("scan-choices");
+      const manualInput = byId("task-code-input");
+      const manualSubmit = byId("task-code-submit");
+
       const scansByTask = new Map();
       let active;
+
       const scanner = setupBarcodeScanner(document, window, {
         video: byId("barcode-video"),
         status: byId("scan-status"),
         start: byId("start-camera"),
         stopButton: byId("stop-camera"),
-        files,
+        files: byId("barcode-files"),
         onCodes: acceptCodes,
       });
 
@@ -328,18 +736,8 @@
       function route(position) {
         return [position.source, position.destination].filter(Boolean).join(" → ");
       }
-
-      function count(position) {
-        return numberFormat.format(position.quantity);
-      }
-
-      function rowTitle(position) {
-        return [position.sku, position.name, route(position), count(position) + " ед."].filter(Boolean).join(" · ");
-      }
-
-      function scansFor(state, position) {
-        return state.scans.get(position.id)?.count ?? 0;
-      }
+      function count(position) { return numberFormat.format(position.quantity); }
+      function scansFor(state, position) { return state.scans.get(position.id)?.count ?? 0; }
 
       function recordScan(state, position, barcode) {
         const scanned = scansFor(state, position);
@@ -353,37 +751,53 @@
         positions.replaceChildren();
         let checked = 0;
         for (const position of state.task.positions) {
-          const item = document.createElement("li");
-          const mark = document.createElement("span");
-          const label = document.createElement("span");
           const scanned = scansFor(state, position);
           const verified = scanned === position.requiredScans;
-          mark.textContent = verified ? "✓" : "○";
-          mark.setAttribute("aria-label", verified ? "Сверено" : "Ожидает сканирования");
-          label.textContent = rowTitle(position) + " · Фактически отсканировано " + scanned + "/" + position.requiredScans;
-          item.append(mark, label);
-          positions.append(item);
           if (verified) checked += 1;
+          const needScan = position.requiredScans > 0;
+          const meta = OP_META[state.task.operation] || { icon: "i-place", badge: "op-badge--placement" };
+          const card = document.createElement("article");
+          card.className = `position-card${verified ? " is-verified" : ""}`;
+          const routeText = route(position);
+          card.innerHTML = `
+            <div class="position-card__head">
+              <div>
+                <div class="position-card__sku">${position.sku}</div>
+                <div class="position-card__name">${position.name}</div>
+              </div>
+              <span class="position-card__state" aria-hidden="true">${svgIcon(verified ? "i-check" : (needScan ? "i-scan" : "i-check"))}</span>
+            </div>
+            ${routeText ? `<div class="position-card__route">${svgIcon("i-map-pin")}<span>${routeText}</span></div>` : ""}
+            <div class="position-card__foot">
+              <span class="position-card__qty">План <strong>${count(position)}</strong></span>
+              <span class="scan-count">
+                ${needScan
+                  ? `${svgIcon("i-scan")} Сверен: ${scanned}/${position.requiredScans}`
+                  : `${svgIcon("i-check")} Без сканирования`}
+              </span>
+            </div>`;
+          positions.append(card);
         }
-        progress.textContent = "Сверено " + checked + " из " + state.task.positions.length;
-        confirm.disabled = state.confirming || checked === 0 || checked !== state.task.positions.length;
+        const total = state.task.positions.length;
+        const pct = total ? Math.round((checked / total) * 100) : 0;
+        progressFill.style.width = `${pct}%`;
+        progressLabel.textContent = `Сверено ${checked} из ${total}`;
+        confirm.disabled = state.confirming || checked === 0 || checked !== total;
       }
 
       function updateChoices(state) {
-        choices.replaceChildren();
+        scanChoices.replaceChildren();
         for (const [code, pending] of state.pending) {
-          const available = pending.candidates.filter(position => scansFor(state, position) < position.requiredScans);
-          if (!available.length) {
-            state.pending.delete(code);
-            continue;
-          }
+          const available = pending.candidates.filter((position) => scansFor(state, position) < position.requiredScans);
+          if (!available.length) { state.pending.delete(code); continue; }
           const label = document.createElement("p");
-          label.textContent = "Укажите адрес позиции для штрихкода " + code + ".";
-          choices.append(label);
+          label.className = "scan-choices__label";
+          label.textContent = `Укажите позицию для штрихкода ${code}.`;
+          scanChoices.append(label);
           for (const position of available) {
             const button = document.createElement("button");
             button.type = "button";
-            button.textContent = rowTitle(position) + " · " + scansFor(state, position) + "/" + position.requiredScans;
+            button.textContent = `${position.sku} · ${position.name} · ${route(position) || "—"} · ${scansFor(state, position)}/${position.requiredScans}`;
             button.addEventListener("click", () => {
               if (active !== state || state.confirming || state.pending.get(code) !== pending) return;
               recordScan(state, position, code);
@@ -391,7 +805,7 @@
               if (pending.count === 0) state.pending.delete(code);
               updateChoices(state);
             });
-            choices.append(button);
+            scanChoices.append(button);
           }
         }
       }
@@ -400,12 +814,13 @@
         const state = active;
         if (!state || state.confirming) return;
         const failures = new Set();
-        error.textContent = "";
+        scanFeedback.textContent = "";
+        scanFeedback.className = "scan-feedback";
         for (const code of codes) {
           try {
-            const reply = await requestTasks("tasks/" + encodeURIComponent(state.task.id) + "/scan", { barcode: code });
+            const reply = await requestTasks(`tasks/${encodeURIComponent(state.task.id)}/scan`, { barcode: code });
             if (active !== state || state.confirming) return;
-            const candidates = state.task.positions.filter(position => reply.positions.includes(position.id));
+            const candidates = state.task.positions.filter((position) => reply.positions.includes(position.id));
             if (candidates.length === 1) {
               recordScan(state, candidates[0], code);
             } else if (candidates.length > 1) {
@@ -419,51 +834,84 @@
             if (active !== state || state.confirming) return;
             failures.add(failure instanceof TypeError ? "Связь с 1С прервалась. Считайте этикетку повторно." : failure.message);
           }
-          error.textContent = Array.from(failures).join(" ");
+          if (failures.size) {
+            scanFeedback.textContent = Array.from(failures).join(" ");
+            scanFeedback.className = "scan-feedback is-error";
+          }
         }
+      }
+
+      function setScanSuccess(text) {
+        scanFeedback.textContent = text;
+        scanFeedback.className = "scan-feedback is-success";
       }
 
       function openTask(task) {
         scanner.stop();
-        files.value = "";
+        byId("barcode-files").value = "";
         if (!scansByTask.has(task.id)) scansByTask.set(task.id, new Map());
         active = { task, scans: scansByTask.get(task.id), pending: new Map(), confirming: false };
-        error.textContent = "";
-        heading.textContent = task.operation + " № " + task.number;
-        taskIndex.hidden = true;
-        detail.hidden = false;
+        scanFeedback.textContent = "";
+        scanFeedback.className = "scan-feedback";
+        const meta = OP_META[task.operation] || { icon: "i-place", badge: "op-badge--placement", label: task.operation };
+        opBadge.className = `op-badge ${meta.badge}`;
+        opIcon.setAttribute("href", `#${meta.icon}`);
+        opLabel.textContent = task.operation;
+        heading.textContent = `Задание № ${task.number}`;
+        scannerShell.hidden = true;
+        manualInput.value = "";
         updatePositions(active);
         updateChoices(active);
+        showScreen("detail");
         heading.focus();
       }
 
       function showList() {
         scanner.stop();
-        files.value = "";
+        byId("barcode-files").value = "";
         active = undefined;
         detail.hidden = true;
-        taskIndex.hidden = false;
-        refresh.focus();
+        showScreen("tasks");
       }
 
       async function loadTasks(message = "") {
         refresh.disabled = true;
         listNotice.textContent = "Загружаю задания…";
+        listNotice.className = "scan-feedback";
         list.replaceChildren();
         try {
           const { tasks } = await requestTasks("tasks");
           for (const task of tasks) {
-            const item = document.createElement("li");
-            const button = document.createElement("button");
-            button.type = "button";
-            button.textContent = task.operation + " № " + task.number + " · позиций " + task.positions.length;
-            button.addEventListener("click", () => openTask(task));
-            item.append(button);
-            list.append(item);
+            const meta = OP_META[task.operation] || { icon: "i-place", taskCls: "op--placement" };
+            const first = task.positions[0];
+            const routeText = first ? route(first) : "";
+            const card = document.createElement("button");
+            card.type = "button";
+            card.className = `task-card ${meta.taskCls}`;
+            card.setAttribute("aria-label", `${task.operation} № ${task.number}, ${task.positions.length} ${plural(task.positions.length, "позиция", "позиции", "позиций")}`);
+            card.innerHTML = `
+              <span class="task-card__icon">${svgIcon(meta.icon)}</span>
+              <span class="task-card__body">
+                <span class="task-card__title">${task.operation} № ${task.number}</span>
+                <span class="task-card__meta">
+                  <span>${task.positions.length} ${plural(task.positions.length, "позиция", "позиции", "позиций")}</span>
+                  ${routeText ? `<span class="task-card__route">${svgIcon("i-move")}<strong>${routeText}</strong></span>` : ""}
+                </span>
+              </span>
+              <span class="task-card__chevron">${svgIcon("i-chevron-right")}</span>`;
+            card.addEventListener("click", () => openTask(task));
+            list.append(card);
           }
-          listNotice.textContent = message || (tasks.length ? "" : "Открытых заданий нет.");
+          tasksCount.textContent = tasks.length
+            ? `${tasks.length} ${plural(tasks.length, "задание ждёт", "задания ждут", "заданий ждут")} выполнения`
+            : "Все задания выполнены";
+          tasksEmpty.hidden = tasks.length !== 0;
+          listNotice.textContent = message || "";
+          listNotice.className = "scan-feedback";
         } catch (failure) {
-          listNotice.textContent = [message, failure.message].filter(Boolean).join(" ");
+          tasksEmpty.hidden = false;
+          listNotice.textContent = failure.message;
+          listNotice.className = "scan-feedback is-error";
         } finally {
           refresh.disabled = false;
         }
@@ -476,11 +924,12 @@
         back.disabled = true;
         updatePositions(state);
         scanner.stop();
-        files.disabled = true;
+        byId("barcode-files").disabled = true;
         byId("start-camera").disabled = true;
-        error.textContent = "";
+        scanFeedback.textContent = "";
+        scanFeedback.className = "scan-feedback";
         try {
-          await requestTasks("tasks/" + encodeURIComponent(state.task.id) + "/confirm", {
+          await requestTasks(`tasks/${encodeURIComponent(state.task.id)}/confirm`, {
             positions: state.task.positions.map(({ id }) => {
               const scanned = state.scans.get(id);
               return { id, barcode: scanned.barcode, scans: scanned.count };
@@ -488,20 +937,22 @@
           });
           scansByTask.delete(state.task.id);
           showList();
-          await loadTasks("Задание № " + state.task.number + " выполнено.");
+          await loadTasks(`Задание № ${state.task.number} выполнено.`);
+          showToast(`Задание № ${state.task.number} выполнено`);
         } catch (failure) {
-          error.textContent = failure.message;
+          scanFeedback.textContent = failure.message;
+          scanFeedback.className = "scan-feedback is-error";
         } finally {
           state.confirming = false;
           back.disabled = false;
-          files.disabled = false;
+          byId("barcode-files").disabled = false;
           byId("start-camera").disabled = false;
           if (active === state) updatePositions(state);
         }
       }
 
       function speakNextPosition() {
-        const position = active?.task.positions.find(item => scansFor(active, item) < item.requiredScans);
+        const position = active?.task.positions.find((item) => scansFor(active, item) < item.requiredScans);
         if (!position) {
           speakText(active ? "Все позиции сверены. Подтвердите задание." : "Сначала откройте задание.");
           return;
@@ -510,20 +961,35 @@
         if (position.source) addresses.push("Из ячейки " + position.source + ".");
         if (position.destination) addresses.push("В ячейку " + position.destination + ".");
         const remaining = position.quantity - scansFor(active, position);
-        speakText([position.name + ", " + numberFormat.format(remaining) + " " + unitForms[pluralRules.select(remaining)] + ".",
-          ...addresses].join(" "));
+        speakText([`${position.name}, ${spokenQuantity(remaining)}.`, ...addresses].join(" "));
       }
 
+      scanOpen.addEventListener("click", () => {
+        scannerShell.hidden = !scannerShell.hidden;
+        if (!scannerShell.hidden) manualInput.focus();
+      });
+
+      function submitManualCode() {
+        const code = manualInput.value.trim();
+        manualInput.value = "";
+        if (code) acceptCodes([code]);
+      }
+      manualSubmit.addEventListener("click", submitManualCode);
+      manualInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") { event.preventDefault(); submitManualCode(); }
+      });
+
       refresh.addEventListener("click", () => loadTasks());
-      next.hidden = !canSpeak;
-      next.addEventListener("click", speakNextPosition);
+      refreshEmpty.addEventListener("click", () => loadTasks());
       back.addEventListener("click", showList);
       confirm.addEventListener("click", confirmTask);
       loadTasks();
       return speakNextPosition;
     }
 
-    speakTaskPosition = setupTaskBoard(document, window, serviceRoot);
+    speakTaskPosition = setupTaskBoard();
+    showScreen("tasks");
+  })();
   </script>
 </body>
 </html>
