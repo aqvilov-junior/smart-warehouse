@@ -16,28 +16,49 @@
 		<Event name="OnClose">ПриЗакрытии</Event>
 	</Events>
 	<ChildItems>
-		<UsualGroup name="ГруппаПоиска" id="1">
-			<Group>Horizontal</Group>
-			<Representation>WeakSeparation</Representation>
+		<UsualGroup name="БлокПоискаТовара" id="302">
+			<HorizontalStretch>false</HorizontalStretch>
+			<Group>Vertical</Group>
 			<ShowTitle>false</ShowTitle>
-			<ExtendedTooltip name="ГруппаПоискаРасширеннаяПодсказка" id="2"/>
+			<ExtendedTooltip name="БлокПоискаТовараРасширеннаяПодсказка" id="303"/>
 			<ChildItems>
-				<InputField name="СтрокаПоиска" id="3">
-					<DataPath>СтрокаПоиска</DataPath>
+				<UsualGroup name="ГруппаПоиска" id="1">
+					<HorizontalStretch>true</HorizontalStretch>
+					<Group>Horizontal</Group>
+					<Representation>WeakSeparation</Representation>
+					<ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="ГруппаПоискаРасширеннаяПодсказка" id="2"/>
+					<ChildItems>
+						<InputField name="СтрокаПоиска" id="3">
+							<DataPath>СтрокаПоиска</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Название, код или штрихкод товара</v8:content>
+								</v8:item>
+							</Title>
+							<HorizontalStretch>true</HorizontalStretch>
+							<ContextMenu name="СтрокаПоискаКонтекстноеМеню" id="4"/>
+							<ExtendedTooltip name="СтрокаПоискаРасширеннаяПодсказка" id="5"/>
+						</InputField>
+						<Button name="Найти" id="6">
+							<Type>UsualButton</Type>
+							<CommandName>Form.Command.Найти</CommandName>
+							<ExtendedTooltip name="НайтиРасширеннаяПодсказка" id="7"/>
+						</Button>
+					</ChildItems>
+				</UsualGroup>
+				<Button name="ГолосовойЗапросКнопка" id="304">
+					<Height>2</Height>
+					<HorizontalStretch>true</HorizontalStretch>
+					<CommandName>Form.Command.ГолосовойЗапрос</CommandName>
 					<Title>
 						<v8:item>
 							<v8:lang>ru</v8:lang>
-							<v8:content>Название, код или штрихкод товара</v8:content>
+							<v8:content>🎙 Спросить голосом</v8:content>
 						</v8:item>
 					</Title>
-					<HorizontalStretch>true</HorizontalStretch>
-					<ContextMenu name="СтрокаПоискаКонтекстноеМеню" id="4"/>
-					<ExtendedTooltip name="СтрокаПоискаРасширеннаяПодсказка" id="5"/>
-				</InputField>
-				<Button name="Найти" id="6">
-					<Type>UsualButton</Type>
-					<CommandName>Form.Command.Найти</CommandName>
-					<ExtendedTooltip name="НайтиРасширеннаяПодсказка" id="7"/>
+					<ExtendedTooltip name="ГолосовойЗапросКнопкаРасширеннаяПодсказка" id="305"/>
 				</Button>
 			</ChildItems>
 		</UsualGroup>
@@ -700,6 +721,15 @@
 				</v8:item>
 			</Title>
 			<Action>УмноеРаспределение</Action>
+		</Command>
+		<Command name="ГолосовойЗапрос" id="303">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Спросить голосом</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ГолосовойЗапрос</Action>
 		</Command>
 	</Commands>
 </Form>
