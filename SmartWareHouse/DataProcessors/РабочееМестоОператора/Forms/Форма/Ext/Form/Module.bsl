@@ -45,6 +45,7 @@
 
 	ОбновитьВидимостьПолейЗадания();
 	ОбновитьВидимостьУмногоРаспределения();
+	ЗагрузитьКартуНаСервере();
 
 КонецПроцедуры
 
@@ -161,6 +162,14 @@
 &НаСервере
 Функция ПредставлениеКарты(Карта)
 
+	Рекомендация = РекомендацияРазмещения(Карта);
+	ПодсказкаРазмещения = "";
+	Если Рекомендация <> Неопределено Тогда
+		ПодсказкаРазмещения = "<p class='putaway-hint'><b>Рекомендуем ячейку "
+			+ ЭкранироватьHTML(Рекомендация.Адрес) + "</b><br>Здесь уже хранится этот товар, "
+			+ КоличествоДляКарты(Рекомендация.Количество) + " шт.</p>";
+	КонецЕсли;
+
 	СтилиВыбора = Новый Массив;
 	Переключатели = Новый Массив;
 	Карточки = Новый Массив;
@@ -197,7 +206,12 @@
 			СтилиВыбора.Добавить("#pick-" + Ключ + ":focus-visible~main #cell-" + Ключ + "{outline:2px solid #126457}");
 			ОстатокТовара = ОстатокВыбранногоТовара(Ячейка);
 			ПометкаТовара = ?(ОстатокТовара > 0, " match", "");
-			Адреса.Добавить("<label class='cell " + ЦветКарточки(Ячейка.quantity) + ПометкаТовара + "' id='cell-" + Ключ
+			ПометкаРекомендации = "";
+			Если Рекомендация <> Неопределено И Рекомендация.Адрес = Ячейка.address Тогда
+				ПометкаРекомендации = " recommended";
+			КонецЕсли;
+			Адреса.Добавить("<label class='cell " + ЦветКарточки(Ячейка.quantity) + ПометкаТовара
+				+ ПометкаРекомендации + "' id='cell-" + Ключ
 				+ "' for='pick-" + Ключ + "'><b>" + ЭкранироватьHTML(Ячейка.address) + "</b>"
 				+ КоличествоДляКарты(Ячейка.quantity) + " шт."
 				+ ?(ОстатокТовара > 0, "<small>Товар: " + КоличествоДляКарты(ОстатокТовара) + " шт.</small>", "")
@@ -225,18 +239,45 @@
 		+ ".grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:5px}"
 		+ ".cell{display:block;margin:4px;border:1px solid #b7cfc4;border-radius:6px;padding:5px 8px;cursor:pointer;overflow-wrap:anywhere}"
 		+ ".cell b,.cell small{display:block}.cell.match{border:2px solid #126457}.cell small{font-weight:bold}.low{background:#dcefdc}.medium{background:#fff2bf}.high{background:#ffdfc5}.full{background:#f7cece}"
+		+ ".cell.recommended{outline:2px solid #1b53a7;outline-offset:1px}.putaway-hint{padding:8px;background:#e7f0ff;color:#173c70;border-left:3px solid #1b53a7;border-radius:4px}"
 		+ ".pick{position:absolute;width:1px;height:1px;opacity:0}aside{background:#183e39;color:white;overflow-wrap:anywhere}"
 		+ "aside small{color:#b8eaca}.detail{display:none}.items{margin:6px 0 0;padding-left:17px}.items li{margin-bottom:5px}"
 		+ "@media(max-width:620px){.layout{grid-template-columns:1fr}}"
 		+ СтрСоединить(СтилиВыбора, "") + "</style>"
 		+ "<script>function getSelectedCellAddress(){var r=document.querySelector('.pick:checked');return r?r.getAttribute('data-address'):'';}</script></head><body><div class='layout'>"
-		+ СтрСоединить(Переключатели, "") + "<main><p class='meta'>Остаток, шт.: "
+		+ СтрСоединить(Переключатели, "") + "<main>" + ПодсказкаРазмещения + "<p class='meta'>Остаток, шт.: "
 		+ "<span class='low'>0–9</span> · <span class='medium'>10–19</span> · "
 		+ "<span class='high'>20–29</span> · <span class='full'>от 30</span>"
 		+ "</p>" + СтрСоединить(Сетка, "") + "</main>"
 		+ "<aside><small>Выбранная ячейка</small>"
 		+ ?(Номер = 0, "<p>Нет ячеек для выбора.</p>", СтрСоединить(Карточки, ""))
 		+ "</aside></div></body></html>";
+
+КонецФункции
+
+&НаСервере
+Функция РекомендацияРазмещения(Карта)
+
+	Если ТипОперации <> Перечисления.ТипыОпераций.Размещение Или Не ЗначениеЗаполнено(ТоварКарты) Тогда
+		Возврат Неопределено;
+	КонецЕсли;
+
+	Результат = Неопределено;
+	ЛучшийОстаток = 0;
+	Для Каждого Ячейка Из Карта.cells Цикл
+		Свободно = Ячейка.capacity - Ячейка.quantity;
+		Если Ячейка.capacity > 0 И (Свободно <= 0 Или Свободно < КоличествоПлан) Тогда
+			Продолжить;
+		КонецЕсли;
+
+		Остаток = ОстатокВыбранногоТовара(Ячейка);
+		Если Остаток > ЛучшийОстаток Тогда
+			ЛучшийОстаток = Остаток;
+			Результат = Новый Структура("Адрес, Количество", Ячейка.address, Остаток);
+		КонецЕсли;
+	КонецЦикла;
+
+	Возврат Результат;
 
 КонецФункции
 
