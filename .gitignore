@@ -21,3 +21,15 @@ AGENTS.md
 LLM-RULES.md
 USER-RULES.md
 memory.md
+
+# Артефакты сборки и проверок (build/scripts, build/tests, build/meta остаются в репозитории)
+build/deploy/
+build/bsl-report/
+build/ib-dump.*
+*.log
+*.result
+
+# Служебные файлы ОС и редакторов
+.DS_Store
+Thumbs.db
+desktop.ini

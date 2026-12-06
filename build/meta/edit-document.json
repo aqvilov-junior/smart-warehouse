@@ -1,8 +1,0 @@
-{
-  "add": {
-    "attributes": ["Штрихкод: String(20)"]
-  },
-  "remove": {
-    "attributes": ["ОперацияВыполнена"]
-  }
-}
